@@ -442,7 +442,7 @@ export default function Home() {
                   key={item.title}
                   onMouseEnter={() => setActivePromise(idx)}
                   onClick={() => setActivePromise(idx)}
-                  className={`group rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[240px] lg:h-[260px] cursor-pointer transition-[flex-grow,background-color,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-hidden ${
+                  className={`group rounded-2xl p-6 sm:p-7 flex flex-col justify-between h-[240px] lg:h-[260px] cursor-pointer transition-[flex-grow,background-color,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-hidden ${
                     isActive
                       ? 'lg:flex-[2.2] bg-[#080808] text-[#F7F7F5]'
                       : 'lg:flex-1 bg-[#F7F7F5] text-[#080808] hover:bg-[#EEEEEC]'
