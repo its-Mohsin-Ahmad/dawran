@@ -110,7 +110,7 @@ export default function HeroSlider() {
   return (
     <div className="px-3 sm:px-6 pt-3">
       <section
-        className="relative w-full h-[53vh] min-h-[380px] rounded-2xl overflow-hidden flex items-center shadow-sm"
+        className="relative w-full min-h-[57vh] lg:h-[57vh] rounded-2xl overflow-hidden flex items-center shadow-sm"
         style={{ backgroundColor: prevSlide.bgColor }}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
@@ -136,7 +136,7 @@ export default function HeroSlider() {
       </div>
 
       {/* Main Content */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-4 lg:py-6 grid grid-cols-1 lg:grid-cols-12 items-center gap-4">
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 pb-16 lg:py-6 grid grid-cols-1 lg:grid-cols-12 items-center gap-4">
         {/* Left: Product Info */}
         <div
           ref={textRef}
@@ -246,7 +246,7 @@ export default function HeroSlider() {
       </div>
 
       {/* Bottom Controls: Prev/Next Arrows & Pill Pagination */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3">
+      <div className="absolute bottom-3.5 lg:bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3">
         <button
           type="button"
           onClick={handlePrev}
