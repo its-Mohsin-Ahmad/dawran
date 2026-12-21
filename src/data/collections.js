@@ -1,0 +1,131 @@
+export const COLLECTIONS = [
+  {
+    id: 'classic',
+    slug: 'classic',
+    name: 'Classic Collection',
+    tagline: 'Enduring proportions, Roman numerals, and refined daily poise.',
+    description:
+      'Designed for those who appreciate understated horological balance. The Classic Collection pairs brushed stainless steel with sunray dials and sapphire crystal.',
+    image: '/images/watches/watch-classic-silver.png',
+    accent: '#C6A66B',
+    bgTone: 'bg-[#EEEEEC]',
+  },
+  {
+    id: 'royal',
+    slug: 'royal',
+    name: 'Royal Collection',
+    tagline: 'Architectural octagonal bezels and integrated steel bracelets.',
+    description:
+      'A bold statement of contemporary luxury. Featuring hand-finished bevels, integrated links, and commanding wrist presence.',
+    image: '/images/watches/watch-royal-chrono.png',
+    accent: '#C9C9C9',
+    bgTone: 'bg-[#171717]',
+  },
+  {
+    id: 'chronograph',
+    slug: 'chronograph',
+    name: 'Chronograph Collection',
+    tagline: 'Precision timing instruments engineered for modern performance.',
+    description:
+      'Built with multi-register dials, tachymeter scales, and high-grade quartz or automatic calibres for effortless accuracy.',
+    image: '/images/watches/watch-emerald-diver.png',
+    accent: '#1E3A2F',
+    bgTone: 'bg-[#080808]',
+  },
+  {
+    id: 'heritage',
+    slug: 'heritage',
+    name: 'Heritage Collection',
+    tagline: 'Vintage-inspired silhouettes reimagined for a new era.',
+    description:
+      'Honoring traditional watchmaking codes with slim profiles, domed crystals, and warm champagne gold accents.',
+    image: '/images/watches/watch-champagne-gold.png',
+    accent: '#C6A66B',
+    bgTone: 'bg-[#F7F7F5]',
+  },
+  {
+    id: 'signature',
+    slug: 'signature',
+    name: 'Signature Collection',
+    tagline: 'Minimalist ceramic and monochrome forms with pure clarity.',
+    description:
+      'Stripped back to essential geometry. Ultra-slim cases, high-contrast indices, and scratch-resistant finishes.',
+    image: '/images/watches/watch-obsidian-black.png',
+    accent: '#080808',
+    bgTone: 'bg-[#EEEEEC]',
+  },
+  {
+    id: 'elite',
+    slug: 'elite',
+    name: 'Elite Collection',
+    tagline: 'Sport-luxury fusion with brushed titanium and FKM rubber.',
+    description:
+      'Engineered for dynamic lifestyles without compromising evening elegance. Water-resistant, lightweight, and unmistakably DAWRAN.',
+    image: '/images/watches/watch-midnight-blue.png',
+    accent: '#1B2D48',
+    bgTone: 'bg-[#171717]',
+  },
+];
+
+export const HERO_SLIDES = [
+  {
+    id: 'slide-1',
+    seriesLabel: 'SERIES 1',
+    verticalText: 'DAWRAN SERIES 1',
+    name: 'DAWRAN WATCH',
+    model: 'Series 1 — Obsidian Ceramic',
+    description:
+      'A refined milestone in modern horology, designed for timeless precision and everyday poise. Featuring a sapphire-coated crystal, ultra-slim 7.2mm profile, and seamless ceramic bracelet.',
+    price: 34999,
+    slug: 'dawran-obsidian-ceramic',
+    image: '/images/watches/watch-obsidian-black.png',
+    bgColor: '#EAE7E1',
+    textColor: '#080808',
+    accentColor: '#C6A66B',
+  },
+  {
+    id: 'slide-2',
+    seriesLabel: 'ROYAL',
+    verticalText: 'DAWRAN ROYAL',
+    name: 'DAWRAN ROYAL',
+    model: 'Nautilus Steel — Integrated Edition',
+    description:
+      'Architectural geometry meets brushed 316L stainless steel. Engineered with an integrated bracelet, luminous baton indices, and a commanding 41mm octagonal silhouette.',
+    price: 48500,
+    slug: 'dawran-royal-integrated',
+    image: '/images/watches/watch-royal-chrono.png',
+    bgColor: '#1C252C',
+    textColor: '#F7F7F5',
+    accentColor: '#C6A66B',
+  },
+  {
+    id: 'slide-3',
+    seriesLabel: 'ELITE',
+    verticalText: 'DAWRAN ELITE',
+    name: 'DAWRAN ELITE',
+    model: 'Midnight Blue — Automatic Fusion',
+    description:
+      'Crafted with a sunray midnight blue dial, brushed titanium bezel, and supple vulcanized rubber strap. Built for effortless transition from boardroom to coastline.',
+    price: 42999,
+    slug: 'dawran-elite-midnight',
+    image: '/images/watches/watch-midnight-blue.png',
+    bgColor: '#1E2E26',
+    textColor: '#F7F7F5',
+    accentColor: '#C6A66B',
+  },
+  {
+    id: 'slide-4',
+    seriesLabel: 'HERITAGE',
+    verticalText: 'DAWRAN HERITAGE',
+    name: 'DAWRAN HERITAGE',
+    model: 'Champagne Gold — Sovereign Dress',
+    description:
+      'Warm brushed champagne gold paired with a deep onyx dial. An unmistakable statement of evening luxury with precision date complication and butterfly clasp.',
+    price: 39500,
+    slug: 'dawran-heritage-gold',
+    image: '/images/watches/watch-champagne-gold.png',
+    bgColor: '#2A231D',
+    textColor: '#F7F7F5',
+    accentColor: '#C6A66B',
+  },
+];

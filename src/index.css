@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-black: #080808;
+  --color-charcoal: #171717;
+  --color-pearl-white: #F7F7F5;
+  --color-light-grey: #EEEEEC;
+  --color-silver: #C9C9C9;
+  --color-champagne-gold: #C6A66B;
+
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Poppins", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: #F7F7F5;
+    color: #080808;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F7F5;
+}
+::-webkit-scrollbar-thumb {
+  background: #C9C9C9;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #171717;
+}
+
+/* Hide scrollbar for carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 3D watch perspective helper */
+.watch-3d-stage {
+  perspective: 1200px;
+}
+.watch-3d-float {
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 28px 36px rgba(8, 8, 8, 0.22));
+}
