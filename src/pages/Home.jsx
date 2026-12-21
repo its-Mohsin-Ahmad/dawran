@@ -197,7 +197,7 @@ export default function Home() {
           <img
             src="/images/ben10-dawran-banner.png"
             alt="Ben 10 x DAWRAN Official Partnership - Live Now"
-            className="w-full h-auto object-contain"
+            className="w-full h-[30vh] object-contain"
           />
         </Link>
       </section>
