@@ -311,12 +311,93 @@ export default function Home() {
               Horological Heritage
             </span>
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#080808] mt-1">
-              Iconic Watchmakers
+              Brands We Deal
             </h2>
           </div>
 
-          <div className="flex items-center justify-center py-4">
-            <div className="flex items-center justify-center -space-x-6 sm:-space-x-8 md:-space-x-10">
+          {/* Mobile: Clean 2-column grid */}
+          <div className="grid grid-cols-2 gap-3 sm:hidden">
+            {[
+              {
+                name: 'Rolex',
+                sub: 'GENEVE',
+                logo: (
+                  <svg viewBox="0 0 64 48" className="w-11 h-8" fill="none">
+                    <path d="M12 36L8 16L20 25L32 10L44 25L56 16L52 36H12Z" fill="#C6A66B" stroke="#8C6D32" strokeWidth="1.5" />
+                    <circle cx="8" cy="14" r="2.5" fill="#C6A66B" />
+                    <circle cx="20" cy="22" r="2" fill="#C6A66B" />
+                    <circle cx="32" cy="8" r="2.8" fill="#C6A66B" />
+                    <circle cx="44" cy="22" r="2" fill="#C6A66B" />
+                    <circle cx="56" cy="14" r="2.5" fill="#C6A66B" />
+                    <ellipse cx="32" cy="39" rx="20" ry="3" fill="#C6A66B" />
+                  </svg>
+                ),
+              },
+              {
+                name: 'Tissot',
+                sub: '1853',
+                logo: (
+                  <div className="flex flex-col items-center">
+                    <div className="flex items-center gap-0.5 text-[10px] font-black">
+                      <span className="bg-[#080808] text-white px-1.5 py-0.5 leading-none">T</span>
+                      <span className="bg-[#D52B1E] text-white px-1.5 py-0.5 leading-none">+</span>
+                    </div>
+                    <span className="font-heading text-sm font-extrabold tracking-[0.14em] text-[#080808] mt-1">TISSOT</span>
+                  </div>
+                ),
+              },
+              {
+                name: 'Hublot',
+                sub: 'HB · GENEVE',
+                logo: (
+                  <div className="flex flex-col items-center">
+                    <span className="font-heading text-xl font-black italic tracking-tighter text-[#080808] leading-none">H</span>
+                    <span className="font-heading text-[11px] font-extrabold tracking-[0.2em] text-[#080808] mt-1">HUBLOT</span>
+                  </div>
+                ),
+              },
+              {
+                name: 'RADO',
+                sub: 'SWITZERLAND',
+                logo: (
+                  <div className="flex flex-col items-center">
+                    <span className="font-heading text-lg font-black tracking-[0.18em] text-[#080808]">RADO</span>
+                    <span className="text-[7px] tracking-[0.24em] text-[#666666] mt-0.5">SWITZERLAND</span>
+                  </div>
+                ),
+              },
+              {
+                name: 'Audemars Piguet',
+                sub: 'LE BRASSUS',
+                logo: <span className="font-serif text-3xl font-bold italic tracking-tighter text-[#080808]">AP</span>,
+              },
+              {
+                name: 'Patek Philippe',
+                sub: 'GENEVE',
+                logo: (
+                  <div className="flex flex-col items-center">
+                    <svg viewBox="0 0 32 32" className="w-6 h-6 text-[#C6A66B]" fill="currentColor">
+                      <path d="M16 2L19 11L28 8L22 16L28 24L19 21L16 30L13 21L4 24L10 16L4 8L13 11L16 2Z" />
+                    </svg>
+                    <span className="text-[8px] font-semibold tracking-[0.14em] text-[#080808] mt-1">PATEK PHILIPPE</span>
+                  </div>
+                ),
+              },
+            ].map((brand) => (
+              <div
+                key={brand.name}
+                className="bg-white rounded-2xl border border-[#EEEEEC] shadow-sm p-4 h-36 flex flex-col items-center justify-center text-center"
+              >
+                <div className="h-12 flex items-center justify-center mb-1.5">{brand.logo}</div>
+                <span className="font-heading text-xs font-bold text-[#080808]">{brand.name}</span>
+                <span className="text-[8px] uppercase tracking-[0.14em] text-[#888888] mt-0.5">{brand.sub}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop/Tablet: 3D Fanned Cards */}
+          <div className="hidden sm:flex items-center justify-center py-4">
+            <div className="flex items-center justify-center -space-x-8 md:-space-x-10">
               {[
                 {
                   name: 'Rolex',
