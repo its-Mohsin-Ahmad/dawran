@@ -110,7 +110,7 @@ export default function HeroSlider() {
   return (
     <div className="px-3 sm:px-6 pt-3">
       <section
-        className="relative w-full min-h-[45vh] rounded-2xl overflow-hidden flex items-center shadow-sm"
+        className="relative w-full h-[45vh] min-h-[340px] rounded-2xl overflow-hidden flex items-center shadow-sm"
         style={{ backgroundColor: prevSlide.bgColor }}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
@@ -136,14 +136,14 @@ export default function HeroSlider() {
       </div>
 
       {/* Main Content */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-4 lg:py-6 grid grid-cols-1 lg:grid-cols-12 items-center gap-4">
         {/* Left: Product Info */}
         <div
           ref={textRef}
-          className="lg:col-span-5 space-y-4 sm:space-y-5 text-center lg:text-left order-2 lg:order-1"
+          className="lg:col-span-5 space-y-2 sm:space-y-2.5 text-center lg:text-left order-2 lg:order-1"
           style={{ color: currentSlide.textColor }}
         >
-          <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] font-semibold opacity-75">
+          <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] font-semibold opacity-75">
             <span
               className="w-6 h-[1.5px]"
               style={{ backgroundColor: currentSlide.accentColor }}
@@ -151,26 +151,26 @@ export default function HeroSlider() {
             <span>{currentSlide.seriesLabel}</span>
           </div>
 
-          <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05]">
+          <h1 className="font-heading text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.05]">
             {currentSlide.name}
           </h1>
 
-          <p className="font-heading text-base sm:text-lg font-medium opacity-80">
+          <p className="font-heading text-sm sm:text-base font-medium opacity-80">
             {currentSlide.model}
           </p>
 
-          <p className="text-sm sm:text-base opacity-75 max-w-md mx-auto lg:mx-0 leading-relaxed">
+          <p className="hidden sm:block text-xs sm:text-sm opacity-75 max-w-md mx-auto lg:mx-0 leading-relaxed line-clamp-2">
             {currentSlide.description}
           </p>
 
-          <div className="font-heading text-2xl font-bold pt-1">
+          <div className="font-heading text-lg sm:text-xl font-bold">
             {formatPKR(currentSlide.price)}
           </div>
 
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1">
             <Link
               to={`/product/${currentSlide.slug}`}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-medium text-sm transition-transform hover:scale-[1.02] shadow-lg"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-medium text-xs sm:text-sm transition-transform hover:scale-[1.02] shadow-lg"
               style={{
                 backgroundColor:
                   currentSlide.textColor === '#080808' ? '#080808' : '#C6A66B',
@@ -205,7 +205,7 @@ export default function HeroSlider() {
             <img
               src={currentSlide.image}
               alt={currentSlide.name}
-              className="w-64 sm:w-80 lg:w-[430px] h-auto object-contain select-none"
+              className="w-40 sm:w-52 lg:w-64 h-auto object-contain select-none"
             />
           </div>
         </div>

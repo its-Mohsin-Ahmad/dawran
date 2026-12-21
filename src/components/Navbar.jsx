@@ -39,10 +39,10 @@ export default function Navbar() {
     <>
       {/* Main Sticky Navbar */}
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 border-b border-[#1E1E1E] ${
+        className={`sticky top-0 z-50 transition-all duration-300 rounded-b-2xl border-b border-white/15 backdrop-blur-xl ${
           scrolled
-            ? 'bg-[#080808]/95 backdrop-blur-md shadow-md'
-            : 'bg-[#080808]'
+            ? 'bg-[#080808]/65 shadow-xl'
+            : 'bg-[#080808]/55 shadow-lg'
         }`}
         onMouseLeave={() => setActiveMega(null)}
       >
