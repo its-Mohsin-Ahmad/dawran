@@ -318,15 +318,94 @@ export default function Home() {
           <div className="flex items-center justify-center py-4">
             <div className="flex items-center justify-center -space-x-6 sm:-space-x-8 md:-space-x-10">
               {[
-                { name: 'Rolex', mark: '♛', sub: 'GENEVE' },
-                { name: 'Tissot', mark: 'T+', sub: '1853' },
-                { name: 'Hublot', mark: 'H', sub: 'HB · GENEVE' },
-                { name: 'RADO', mark: 'R', sub: 'SWITZERLAND' },
-                { name: 'Audemars Piguet', mark: 'AP', sub: 'LE BRASSUS' },
-                { name: 'Patek Philippe', mark: 'PP', sub: 'GENEVE' },
+                {
+                  name: 'Rolex',
+                  sub: 'GENEVE',
+                  logo: (
+                    <svg viewBox="0 0 64 48" className="w-12 h-9" fill="none">
+                      <path
+                        d="M12 36L8 16L20 25L32 10L44 25L56 16L52 36H12Z"
+                        fill="#C6A66B"
+                        stroke="#8C6D32"
+                        strokeWidth="1.5"
+                      />
+                      <circle cx="8" cy="14" r="2.5" fill="#C6A66B" />
+                      <circle cx="20" cy="22" r="2" fill="#C6A66B" />
+                      <circle cx="32" cy="8" r="2.8" fill="#C6A66B" />
+                      <circle cx="44" cy="22" r="2" fill="#C6A66B" />
+                      <circle cx="56" cy="14" r="2.5" fill="#C6A66B" />
+                      <ellipse cx="32" cy="39" rx="20" ry="3" fill="#C6A66B" />
+                    </svg>
+                  ),
+                },
+                {
+                  name: 'Tissot',
+                  sub: '1853',
+                  logo: (
+                    <div className="flex flex-col items-center">
+                      <div className="flex items-center gap-0.5 text-[11px] font-black">
+                        <span className="bg-[#080808] text-white px-1.5 py-0.5 leading-none">T</span>
+                        <span className="bg-[#D52B1E] text-white px-1.5 py-0.5 leading-none">+</span>
+                      </div>
+                      <span className="font-heading text-base font-extrabold tracking-[0.14em] text-[#080808] mt-1">
+                        TISSOT
+                      </span>
+                    </div>
+                  ),
+                },
+                {
+                  name: 'Hublot',
+                  sub: 'HB · GENEVE',
+                  logo: (
+                    <div className="flex flex-col items-center">
+                      <span className="font-heading text-2xl font-black italic tracking-tighter text-[#080808] leading-none">
+                        H
+                      </span>
+                      <span className="font-heading text-xs font-extrabold tracking-[0.2em] text-[#080808] mt-1">
+                        HUBLOT
+                      </span>
+                    </div>
+                  ),
+                },
+                {
+                  name: 'RADO',
+                  sub: 'SWITZERLAND',
+                  logo: (
+                    <div className="flex flex-col items-center">
+                      <span className="font-heading text-xl font-black tracking-[0.18em] text-[#080808]">
+                        RADO
+                      </span>
+                      <span className="text-[8px] tracking-[0.26em] text-[#666666] mt-0.5">
+                        SWITZERLAND
+                      </span>
+                    </div>
+                  ),
+                },
+                {
+                  name: 'Audemars Piguet',
+                  sub: 'LE BRASSUS',
+                  logo: (
+                    <span className="font-serif text-4xl font-bold italic tracking-tighter text-[#080808]">
+                      AP
+                    </span>
+                  ),
+                },
+                {
+                  name: 'Patek Philippe',
+                  sub: 'GENEVE',
+                  logo: (
+                    <div className="flex flex-col items-center">
+                      <svg viewBox="0 0 32 32" className="w-7 h-7 text-[#C6A66B]" fill="currentColor">
+                        <path d="M16 2L19 11L28 8L22 16L28 24L19 21L16 30L13 21L4 24L10 16L4 8L13 11L16 2Z" />
+                      </svg>
+                      <span className="text-[9px] font-semibold tracking-[0.16em] text-[#080808] mt-1">
+                        PATEK PHILIPPE
+                      </span>
+                    </div>
+                  ),
+                },
               ].map((brand, idx) => {
                 const dist = Math.abs(activeBrand - idx);
-                const isCenter = dist === 0;
                 const scaleClass =
                   dist === 0
                     ? 'scale-110 z-30 shadow-[0_24px_48px_rgba(8,8,8,0.14)] border-[#C6A66B]'
@@ -342,19 +421,13 @@ export default function Home() {
                     onClick={() => setActiveBrand(idx)}
                     className={`w-36 sm:w-44 md:w-48 h-44 sm:h-52 bg-white rounded-2xl border p-5 flex flex-col items-center justify-center text-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${scaleClass}`}
                   >
-                    <div
-                      className={`w-14 h-14 rounded-full flex items-center justify-center font-heading text-2xl font-extrabold mb-3 transition-colors duration-300 ${
-                        isCenter
-                          ? 'bg-[#080808] text-[#C6A66B]'
-                          : 'bg-[#F7F7F5] text-[#080808]'
-                      }`}
-                    >
-                      {brand.mark}
+                    <div className="h-16 flex items-center justify-center mb-2">
+                      {brand.logo}
                     </div>
-                    <span className="font-heading text-sm sm:text-base font-bold text-[#080808]">
+                    <span className="font-heading text-xs sm:text-sm font-bold text-[#080808]">
                       {brand.name}
                     </span>
-                    <span className="text-[10px] uppercase tracking-[0.16em] text-[#888888] mt-1">
+                    <span className="text-[9px] uppercase tracking-[0.16em] text-[#888888] mt-0.5">
                       {brand.sub}
                     </span>
                   </button>
