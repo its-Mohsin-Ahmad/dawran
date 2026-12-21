@@ -110,7 +110,7 @@ export default function HeroSlider() {
   return (
     <div className="px-3 sm:px-6 pt-3">
       <section
-        className="relative w-full h-[45vh] min-h-[340px] rounded-2xl overflow-hidden flex items-center shadow-sm"
+        className="relative w-full h-[53vh] min-h-[380px] rounded-2xl overflow-hidden flex items-center shadow-sm"
         style={{ backgroundColor: prevSlide.bgColor }}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}

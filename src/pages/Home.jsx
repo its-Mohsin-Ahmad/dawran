@@ -442,26 +442,34 @@ export default function Home() {
                   key={item.title}
                   onMouseEnter={() => setActivePromise(idx)}
                   onClick={() => setActivePromise(idx)}
-                  className={`rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[230px] cursor-pointer transition-all duration-500 ease-out ${
+                  className={`group rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[240px] cursor-pointer transition-[flex-grow,background-color,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-hidden ${
                     isActive
                       ? 'lg:flex-[2.2] bg-[#080808] text-[#F7F7F5]'
                       : 'lg:flex-1 bg-[#F7F7F5] text-[#080808] hover:bg-[#EEEEEC]'
                   }`}
                 >
                   <div
-                    className={`w-12 h-12 rounded-xl flex items-center justify-center transition-colors ${
-                      isActive ? 'bg-[#171717] text-[#F7F7F5]' : 'bg-white text-[#080808]'
+                    className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-500 ease-out ${
+                      isActive
+                        ? 'bg-[#171717] text-[#C6A66B] scale-110 rotate-6 shadow-md'
+                        : 'bg-white text-[#080808] group-hover:scale-110 group-hover:-rotate-6'
                     }`}
                   >
-                    <Icon className="w-5 h-5" />
+                    <Icon className="w-5 h-5 transition-transform duration-500" />
                   </div>
 
-                  <div className="mt-8 space-y-2.5">
+                  <div className="mt-8">
                     <h3 className="font-heading text-lg font-bold leading-snug">
                       {item.title}
                     </h3>
-                    {isActive && (
-                      <div className="space-y-4">
+                    <div
+                      className={`grid transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isActive
+                          ? 'grid-rows-[1fr] opacity-100 mt-2.5'
+                          : 'grid-rows-[0fr] opacity-0 mt-0'
+                      }`}
+                    >
+                      <div className="overflow-hidden space-y-4">
                         <p className="text-xs sm:text-sm text-[#C9C9C9] leading-relaxed max-w-sm">
                           {item.desc}
                         </p>
@@ -473,7 +481,7 @@ export default function Home() {
                           <ArrowRight className="w-3.5 h-3.5" />
                         </Link>
                       </div>
-                    )}
+                    </div>
                   </div>
                 </div>
               );

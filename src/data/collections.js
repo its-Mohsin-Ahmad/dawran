@@ -69,6 +69,21 @@ export const COLLECTIONS = [
 
 export const HERO_SLIDES = [
   {
+    id: 'slide-3',
+    seriesLabel: 'ELITE',
+    verticalText: 'DAWRAN ELITE',
+    name: 'DAWRAN ELITE',
+    model: 'Midnight Blue — Automatic Fusion',
+    description:
+      'Crafted with a sunray midnight blue dial, brushed titanium bezel, and supple vulcanized rubber strap. Built for effortless transition from boardroom to coastline.',
+    price: 42999,
+    slug: 'dawran-elite-midnight',
+    image: '/images/watches/watch-midnight-blue.png',
+    bgColor: '#1E2E26',
+    textColor: '#F7F7F5',
+    accentColor: '#C6A66B',
+  },
+  {
     id: 'slide-1',
     seriesLabel: 'SERIES 1',
     verticalText: 'DAWRAN SERIES 1',
@@ -95,21 +110,6 @@ export const HERO_SLIDES = [
     slug: 'dawran-royal-integrated',
     image: '/images/watches/watch-royal-chrono.png',
     bgColor: '#1C252C',
-    textColor: '#F7F7F5',
-    accentColor: '#C6A66B',
-  },
-  {
-    id: 'slide-3',
-    seriesLabel: 'ELITE',
-    verticalText: 'DAWRAN ELITE',
-    name: 'DAWRAN ELITE',
-    model: 'Midnight Blue — Automatic Fusion',
-    description:
-      'Crafted with a sunray midnight blue dial, brushed titanium bezel, and supple vulcanized rubber strap. Built for effortless transition from boardroom to coastline.',
-    price: 42999,
-    slug: 'dawran-elite-midnight',
-    image: '/images/watches/watch-midnight-blue.png',
-    bgColor: '#1E2E26',
     textColor: '#F7F7F5',
     accentColor: '#C6A66B',
   },
