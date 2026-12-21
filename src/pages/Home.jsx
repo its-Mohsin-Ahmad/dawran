@@ -53,6 +53,7 @@ export default function Home() {
   const [quickView, setQuickView] = useState(null);
   const [reviewIdx, setReviewIdx] = useState(0);
   const [activePromise, setActivePromise] = useState(0);
+  const [activeBrand, setActiveBrand] = useState(2);
   const carouselRef = useRef(null);
 
   const bestSellers = PRODUCTS.filter((p) => p.bestSeller).slice(0, 4);
@@ -298,6 +299,68 @@ export default function Home() {
                 />
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* G2. Iconic Watchmakers 3D Fanned Brand Cards */}
+      <section className="bg-white py-16 border-b border-[#EEEEEC] overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-xl mx-auto mb-10">
+            <span className="text-xs uppercase tracking-[0.18em] text-[#C6A66B] font-semibold">
+              Horological Heritage
+            </span>
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#080808] mt-1">
+              Iconic Watchmakers
+            </h2>
+          </div>
+
+          <div className="flex items-center justify-center py-4">
+            <div className="flex items-center justify-center -space-x-6 sm:-space-x-8 md:-space-x-10">
+              {[
+                { name: 'Rolex', mark: '♛', sub: 'GENEVE' },
+                { name: 'Tissot', mark: 'T+', sub: '1853' },
+                { name: 'Hublot', mark: 'H', sub: 'HB · GENEVE' },
+                { name: 'RADO', mark: 'R', sub: 'SWITZERLAND' },
+                { name: 'Audemars Piguet', mark: 'AP', sub: 'LE BRASSUS' },
+                { name: 'Patek Philippe', mark: 'PP', sub: 'GENEVE' },
+              ].map((brand, idx) => {
+                const dist = Math.abs(activeBrand - idx);
+                const isCenter = dist === 0;
+                const scaleClass =
+                  dist === 0
+                    ? 'scale-110 z-30 shadow-[0_24px_48px_rgba(8,8,8,0.14)] border-[#C6A66B]'
+                    : dist === 1
+                    ? 'scale-95 z-20 opacity-95 shadow-lg border-[#EEEEEC]'
+                    : 'scale-85 z-10 opacity-80 shadow-md border-[#EEEEEC]';
+
+                return (
+                  <button
+                    key={brand.name}
+                    type="button"
+                    onMouseEnter={() => setActiveBrand(idx)}
+                    onClick={() => setActiveBrand(idx)}
+                    className={`w-36 sm:w-44 md:w-48 h-44 sm:h-52 bg-white rounded-2xl border p-5 flex flex-col items-center justify-center text-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${scaleClass}`}
+                  >
+                    <div
+                      className={`w-14 h-14 rounded-full flex items-center justify-center font-heading text-2xl font-extrabold mb-3 transition-colors duration-300 ${
+                        isCenter
+                          ? 'bg-[#080808] text-[#C6A66B]'
+                          : 'bg-[#F7F7F5] text-[#080808]'
+                      }`}
+                    >
+                      {brand.mark}
+                    </div>
+                    <span className="font-heading text-sm sm:text-base font-bold text-[#080808]">
+                      {brand.name}
+                    </span>
+                    <span className="text-[10px] uppercase tracking-[0.16em] text-[#888888] mt-1">
+                      {brand.sub}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
