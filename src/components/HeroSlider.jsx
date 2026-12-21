@@ -205,7 +205,11 @@ export default function HeroSlider() {
             <img
               src={currentSlide.image}
               alt={currentSlide.name}
-              className="w-40 sm:w-52 lg:w-64 h-auto object-contain select-none"
+              className={`h-auto object-contain select-none ${
+                currentSlide.slug === 'dawran-royal-integrated'
+                  ? 'w-52 sm:w-64 lg:w-80'
+                  : 'w-40 sm:w-52 lg:w-64'
+              }`}
             />
           </div>
         </div>
