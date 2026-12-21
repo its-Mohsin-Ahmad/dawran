@@ -189,7 +189,7 @@ export default function Home() {
       </section>
 
       {/* Ben 10 x DAWRAN Official Partnership Banner */}
-      <section className="w-[88vw] mx-auto pb-12">
+      <section className="w-[90vh] max-w-full mx-auto pb-12">
         <Link
           to="/shop"
           className="block transition-transform duration-300 hover:scale-[1.01]"
