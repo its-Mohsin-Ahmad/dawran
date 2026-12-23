@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, Eye, Star } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useToast } from '../context/ToastContext';
@@ -80,13 +81,20 @@ export default function ProductCard({ product, onQuickView }) {
           )}
         </div>
 
-        <Link to={`/product/${product.slug}`} className="block w-full h-full">
-          <img
-            src={displayImage}
-            alt={product.name}
-            loading="lazy"
-            className="w-full h-full object-contain mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-105"
-          />
+        <Link to={`/product/${product.slug}`} className="block w-full h-full relative">
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={displayImage}
+              src={displayImage}
+              alt={product.name}
+              loading="lazy"
+              initial={{ opacity: 0, scale: 0.92, rotate: -3 }}
+              animate={{ opacity: 1, scale: 1, rotate: 0 }}
+              exit={{ opacity: 0, scale: 1.05, rotate: 3 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+            />
+          </AnimatePresence>
         </Link>
       </div>
 
