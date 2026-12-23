@@ -85,7 +85,7 @@ export default function ProductCard({ product, onQuickView }) {
             src={displayImage}
             alt={product.name}
             loading="lazy"
-            className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+            className="w-full h-full object-contain mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-105"
           />
         </Link>
       </div>
