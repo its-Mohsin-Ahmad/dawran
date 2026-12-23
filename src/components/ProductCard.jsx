@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, ShoppingBag, Eye, Star } from 'lucide-react';
+import { Heart, Eye, Star } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useToast } from '../context/ToastContext';
-import { formatPKR } from '../utils/format';
 import ColorSelector from './ColorSelector';
 
 export default function ProductCard({ product, onQuickView }) {
@@ -19,7 +18,7 @@ export default function ProductCard({ product, onQuickView }) {
   const activeColorObj = product.colors?.find((c) => c.name === selectedColor);
   const displayImage = activeColorObj?.image || product.images[0];
 
-  const handleAddToCart = (e) => {
+  const handleBuyNow = (e) => {
     e.preventDefault();
     e.stopPropagation();
     if (!product.inStock) {
@@ -43,94 +42,72 @@ export default function ProductCard({ product, onQuickView }) {
   };
 
   return (
-    <div className="group relative bg-white border border-[#EEEEEC] rounded-lg overflow-hidden transition-all duration-300 hover:shadow-[0_18px_40px_rgba(8,8,8,0.08)] hover:border-[#C9C9C9] flex flex-col">
-      {/* Top badges */}
-      <div className="absolute top-3 left-3 z-10 flex flex-col gap-1.5">
-        {product.newArrival && (
-          <span className="bg-[#080808] text-[#F7F7F5] text-[10px] font-semibold uppercase tracking-[0.14em] px-2.5 py-1 rounded-sm">
-            New
-          </span>
-        )}
-        {product.discount > 0 && (
-          <span className="bg-[#C6A66B] text-[#080808] text-[10px] font-bold uppercase tracking-[0.1em] px-2.5 py-1 rounded-sm">
-            -{product.discount}%
-          </span>
-        )}
-        {!product.inStock && (
-          <span className="bg-[#EEEEEC] text-[#666666] text-[10px] font-semibold uppercase tracking-[0.1em] px-2.5 py-1 rounded-sm">
-            Sold Out
-          </span>
-        )}
-      </div>
+    <div className="group relative bg-white border border-[#EEEEEC] rounded-2xl p-3 sm:p-3.5 transition-all duration-300 hover:shadow-[0_18px_40px_rgba(8,8,8,0.08)] hover:border-[#C9C9C9] flex flex-col">
+      {/* Image Box */}
+      <div className="relative bg-[#F4F4F4] rounded-xl aspect-square p-4 sm:p-5 overflow-hidden">
+        {/* Top-left gradient label */}
+        <span className="absolute top-3 left-3 z-10 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.06em] bg-gradient-to-r from-[#8B5CF6] to-[#EC4899] bg-clip-text text-transparent">
+          {product.collection} SERIES
+        </span>
 
-      {/* Wishlist & Quick View */}
-      <div className="absolute top-3 right-3 z-10 flex flex-col gap-2">
-        <button
-          type="button"
-          onClick={handleWishlist}
-          aria-label="Toggle wishlist"
-          className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 border ${
-            wishlisted
-              ? 'bg-[#080808] text-[#C6A66B] border-[#080808]'
-              : 'bg-white/90 text-[#080808] border-[#EEEEEC] hover:border-[#080808]'
-          }`}
-        >
-          <Heart className={`w-4 h-4 ${wishlisted ? 'fill-current' : ''}`} />
-        </button>
-        {onQuickView && (
+        {/* Wishlist & Quick View */}
+        <div className="absolute top-2.5 right-2.5 z-10 flex flex-col gap-1.5">
           <button
             type="button"
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              onQuickView(product, selectedColor);
-            }}
-            aria-label="Quick view"
-            className="w-8 h-8 rounded-full bg-white/90 text-[#080808] border border-[#EEEEEC] hover:border-[#080808] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-200"
+            onClick={handleWishlist}
+            aria-label="Toggle wishlist"
+            className={`w-7 h-7 rounded-full flex items-center justify-center transition-all duration-200 border ${
+              wishlisted
+                ? 'bg-[#080808] text-[#C6A66B] border-[#080808]'
+                : 'bg-white/90 text-[#080808] border-[#EEEEEC] hover:border-[#080808]'
+            }`}
           >
-            <Eye className="w-4 h-4" />
+            <Heart className={`w-3.5 h-3.5 ${wishlisted ? 'fill-current' : ''}`} />
           </button>
-        )}
+          {onQuickView && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onQuickView(product, selectedColor);
+              }}
+              aria-label="Quick view"
+              className="w-7 h-7 rounded-full bg-white/90 text-[#080808] border border-[#EEEEEC] hover:border-[#080808] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-200"
+            >
+              <Eye className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
+
+        <Link to={`/product/${product.slug}`} className="block w-full h-full">
+          <img
+            src={displayImage}
+            alt={product.name}
+            loading="lazy"
+            className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+          />
+        </Link>
       </div>
 
-      {/* Product Image */}
-      <Link
-        to={`/product/${product.slug}`}
-        className="relative block bg-[#F7F7F5] aspect-[4/4] p-6 overflow-hidden"
-      >
-        <img
-          src={displayImage}
-          alt={product.name}
-          loading="lazy"
-          className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
-        />
-      </Link>
-
       {/* Product Info */}
-      <div className="p-4 sm:p-5 flex flex-col flex-1 justify-between gap-3">
-        <div>
-          <div className="flex items-center justify-between gap-2 mb-1">
-            <span className="text-[10px] uppercase tracking-[0.15em] text-[#666666] font-medium">
-              {product.collection}
-            </span>
-            <div className="flex items-center gap-1 text-xs font-medium text-[#080808]">
-              <Star className="w-3.5 h-3.5 fill-[#C6A66B] text-[#C6A66B]" />
-              <span>{product.rating}</span>
-            </div>
-          </div>
-
-          <Link to={`/product/${product.slug}`}>
-            <h3 className="font-heading text-sm sm:text-base font-semibold text-[#080808] group-hover:text-[#C6A66B] transition-colors line-clamp-1">
+      <div className="pt-3.5 px-1 flex flex-col flex-1 justify-between gap-2.5">
+        {/* Title + % OFF */}
+        <div className="flex items-start justify-between gap-2">
+          <Link to={`/product/${product.slug}`} className="min-w-0 flex-1">
+            <h3 className="font-heading text-sm sm:text-[15px] font-bold text-[#080808] group-hover:text-[#C6A66B] transition-colors truncate">
               {product.name}
             </h3>
           </Link>
-          <p className="text-xs text-[#666666] mt-0.5 line-clamp-1">
-            {selectedColor} · {product.strapMaterial}
-          </p>
+          {product.discount > 0 && (
+            <span className="text-[11px] font-bold text-[#E11D48] shrink-0">
+              {product.discount}% OFF
+            </span>
+          )}
         </div>
 
-        {/* Color Swatches */}
-        <div className="flex items-center justify-between pt-1">
+        {/* Color Swatches + Rating */}
+        <div className="flex items-center justify-between gap-2">
           <ColorSelector
             colors={product.colors}
             selectedColor={selectedColor}
@@ -139,29 +116,32 @@ export default function ProductCard({ product, onQuickView }) {
               addToast(`Selected ${color} variant`, 'info');
             }}
           />
+          <div className="flex items-center gap-1 text-xs font-semibold text-[#080808]">
+            <Star className="w-3.5 h-3.5 fill-[#FACC15] text-[#FACC15]" />
+            <span>{product.rating}</span>
+          </div>
         </div>
 
-        {/* Price & Add to Cart */}
-        <div className="pt-2 border-t border-[#EEEEEC] flex items-center justify-between gap-2">
+        {/* Price + Buy Now Pill */}
+        <div className="pt-1 flex items-end justify-between gap-2">
           <div>
-            <div className="font-heading text-sm sm:text-base font-bold text-[#080808]">
-              {formatPKR(product.price)}
-            </div>
             {product.originalPrice > product.price && (
-              <div className="text-[11px] text-[#888888] line-through">
-                {formatPKR(product.originalPrice)}
+              <div className="text-[11px] text-[#888888] line-through leading-none mb-1">
+                Rs.{Number(product.originalPrice).toLocaleString('en-PK')}
               </div>
             )}
+            <div className="font-heading text-sm sm:text-base font-extrabold text-[#080808] leading-none">
+              Rs.{Number(product.price).toLocaleString('en-PK')}
+            </div>
           </div>
 
           <button
             type="button"
-            onClick={handleAddToCart}
+            onClick={handleBuyNow}
             disabled={!product.inStock}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-[#080808] text-[#F7F7F5] text-xs font-medium hover:bg-[#171717] disabled:bg-[#C9C9C9] disabled:text-[#666666] transition-colors cursor-pointer"
+            className="px-4 sm:px-5 py-2 rounded-full bg-[#080808] text-white text-xs font-semibold hover:bg-[#171717] disabled:bg-[#C9C9C9] disabled:text-[#666666] transition-colors cursor-pointer shrink-0"
           >
-            <ShoppingBag className="w-3.5 h-3.5" />
-            <span>{product.inStock ? 'Add' : 'Sold Out'}</span>
+            {product.inStock ? 'Buy Now' : 'Sold Out'}
           </button>
         </div>
       </div>
