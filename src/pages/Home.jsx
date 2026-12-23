@@ -557,6 +557,82 @@ export default function Home() {
         </div>
       </section>
 
+      {/* H2. Split Editorial Bento Showcase */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          {/* Left Large Editorial Image */}
+          <div className="lg:col-span-6 relative rounded-2xl overflow-hidden min-h-[420px] lg:min-h-[540px] group">
+            <img
+              src="/images/dawran-vision-editorial.jpg"
+              alt="DAWRAN Vision — Rethinking Possibilities"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/80 via-[#080808]/20 to-transparent flex flex-col justify-end items-center text-center p-8 text-[#F7F7F5]">
+              <span className="text-xs uppercase tracking-[0.2em] text-[#C6A66B] font-semibold">
+                Vision 2026
+              </span>
+              <h3 className="font-heading text-2xl sm:text-3xl font-extrabold mt-1">
+                Rethinking Possibilities
+              </h3>
+              <Link
+                to="/about"
+                className="mt-4 inline-flex items-center gap-2 border border-white/60 text-white px-6 py-2 rounded-full text-xs font-semibold hover:bg-white hover:text-[#080808] transition-colors"
+              >
+                Read more
+              </Link>
+            </div>
+          </div>
+
+          {/* Right 2x2 Watch Grid */}
+          <div className="lg:col-span-6 grid grid-cols-2 gap-4">
+            {[
+              {
+                label: 'For Fashion',
+                image: '/images/watches/watch-emerald-diver.png',
+                to: '/collections/chronograph',
+              },
+              {
+                label: 'For Adventure',
+                image: '/images/watches/watch-midnight-blue.png',
+                to: '/collections/elite',
+              },
+              {
+                label: 'For Your Lifestyle',
+                image: '/images/watches/watch-classic-silver.png',
+                to: '/collections/classic',
+              },
+              {
+                label: 'For Evening',
+                image: '/images/watches/watch-champagne-gold.png',
+                to: '/collections/heritage',
+              },
+            ].map((card) => (
+              <Link
+                key={card.label}
+                to={card.to}
+                className="group bg-white border border-[#EEEEEC] rounded-2xl p-5 flex flex-col justify-between hover:shadow-lg transition-all duration-300"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-medium text-[#666666]">
+                    {card.label}
+                  </span>
+                  <span className="w-6 h-6 rounded-full bg-[#080808] text-white flex items-center justify-center group-hover:bg-[#C6A66B] group-hover:text-[#080808] transition-colors">
+                    <ArrowRight className="w-3 h-3" />
+                  </span>
+                </div>
+                <div className="flex-1 flex items-center justify-center py-4">
+                  <img
+                    src={card.image}
+                    alt={card.label}
+                    className="w-32 sm:w-36 h-32 sm:h-36 object-contain group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* I. Brand Story */}
       <section className="bg-[#080808] text-[#F7F7F5] py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
