@@ -565,7 +565,7 @@ export default function Home() {
             <img
               src="/images/dawran-vision-editorial.jpg"
               alt="DAWRAN Vision — Rethinking Possibilities"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/80 via-[#080808]/20 to-transparent flex flex-col justify-end items-center text-center p-8 text-[#F7F7F5]">
               <span className="text-xs uppercase tracking-[0.2em] text-[#C6A66B] font-semibold">
@@ -624,7 +624,7 @@ export default function Home() {
                   <img
                     src={card.image}
                     alt={card.label}
-                    className="w-32 sm:w-36 h-32 sm:h-36 object-contain group-hover:scale-105 transition-transform duration-500"
+                    className="w-44 sm:w-48 h-44 sm:h-48 object-contain group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
               </Link>
