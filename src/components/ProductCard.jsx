@@ -82,17 +82,17 @@ export default function ProductCard({ product, onQuickView }) {
         </div>
 
         <Link to={`/product/${product.slug}`} className="block w-full h-full relative">
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false}>
             <motion.img
               key={displayImage}
               src={displayImage}
               alt={product.name}
               loading="lazy"
-              initial={{ opacity: 0, scale: 0.92, rotate: -3 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              exit={{ opacity: 0, scale: 1.05, rotate: 3 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 1.04 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-0 w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
             />
           </AnimatePresence>
         </Link>
