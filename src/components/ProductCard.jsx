@@ -18,6 +18,7 @@ export default function ProductCard({ product, onQuickView }) {
   const wishlisted = isInWishlist(product.id);
   const activeColorObj = product.colors?.find((c) => c.name === selectedColor);
   const displayImage = activeColorObj?.image || product.images[0];
+  const [prevImage, setPrevImage] = useState(displayImage);
 
   const handleBuyNow = (e) => {
     e.preventDefault();
@@ -82,30 +83,30 @@ export default function ProductCard({ product, onQuickView }) {
         </div>
 
         <Link to={`/product/${product.slug}`} className="block w-full h-full relative">
-          <AnimatePresence initial={false}>
-            <motion.img
-              key={displayImage}
-              src={displayImage}
+          {prevImage && prevImage !== displayImage && (
+            <img
+              src={prevImage}
               alt={product.name}
-              loading="lazy"
-              initial={{
-                clipPath: 'circle(0% at 0% 0%)',
-                opacity: 0.35,
-                scale: 0.96,
-              }}
-              animate={{
-                clipPath: 'circle(150% at 0% 0%)',
-                opacity: 1,
-                scale: 1,
-              }}
-              exit={{
-                opacity: 0,
-                transition: { duration: 0.35 },
-              }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-0 w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+              className="absolute inset-0 w-full h-full object-contain"
             />
-          </AnimatePresence>
+          )}
+          <motion.img
+            key={displayImage}
+            src={displayImage}
+            alt={product.name}
+            loading="lazy"
+            initial={{
+              clipPath: 'circle(0% at 0% 0%)',
+              scale: 0.97,
+            }}
+            animate={{
+              clipPath: 'circle(150% at 0% 0%)',
+              scale: 1,
+            }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            onAnimationComplete={() => setPrevImage(displayImage)}
+            className="absolute inset-0 w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+          />
         </Link>
       </div>
 
