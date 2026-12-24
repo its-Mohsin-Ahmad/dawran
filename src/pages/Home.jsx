@@ -17,12 +17,12 @@ import { PRODUCTS } from '../data/products';
 import { COLLECTIONS } from '../data/collections';
 
 const CATEGORY_CIRCLES = [
-  { label: 'All Watches', to: '/shop', image: '/images/watches/watch-classic-silver.png' },
-  { label: "Men's Watches", to: '/collections/men', image: '/images/watches/watch-royal-chrono.png' },
-  { label: "Women's Watches", to: '/collections/women', image: '/images/watches/watch-champagne-gold.png' },
-  { label: 'Classic', to: '/collections/classic', image: '/images/watches/watch-classic-silver.png' },
-  { label: 'Royal', to: '/collections/royal', image: '/images/watches/watch-obsidian-black.png' },
-  { label: 'Chronograph', to: '/collections/chronograph', image: '/images/watches/watch-emerald-diver.png' },
+  { label: 'French Muller', to: '/product/dawran-french-muller', image: '/images/watches/fm-red.png' },
+  { label: 'Casio', to: '/product/dawran-casio-original', image: '/images/watches/casio-1.png' },
+  { label: 'Hublot', to: '/product/dawran-hublot-edition', image: '/images/watches/hublot-1.png' },
+  { label: 'Lado', to: '/product/dawran-lado', image: '/images/watches/lado-1.png' },
+  { label: 'Naviforce', to: '/product/dawran-naviforce', image: '/images/watches/naviforce-1.png' },
+  { label: 'Rolex Couple', to: '/product/dawran-rolex-couple-set', image: '/images/watches/rolex-couple-1.png' },
 ];
 
 const SAMPLE_REVIEWS = [
@@ -587,24 +587,24 @@ export default function Home() {
           <div className="lg:col-span-6 grid grid-cols-2 gap-4">
             {[
               {
-                label: 'For Fashion',
-                image: '/images/watches/watch-emerald-diver.png',
-                to: '/collections/chronograph',
+                label: 'French Muller',
+                image: '/images/watches/fm-red.png',
+                to: '/product/dawran-french-muller',
               },
               {
-                label: 'For Adventure',
-                image: '/images/watches/watch-midnight-blue.png',
-                to: '/collections/elite',
+                label: 'Hublot',
+                image: '/images/watches/hublot-2.png',
+                to: '/product/dawran-hublot-edition',
               },
               {
-                label: 'For Your Lifestyle',
-                image: '/images/watches/watch-classic-silver.png',
-                to: '/collections/classic',
+                label: 'Casio',
+                image: '/images/watches/casio-1.png',
+                to: '/product/dawran-casio-original',
               },
               {
-                label: 'For Evening',
-                image: '/images/watches/watch-champagne-gold.png',
-                to: '/collections/heritage',
+                label: 'Rolex Couple',
+                image: '/images/watches/rolex-couple-1.png',
+                to: '/product/dawran-rolex-couple-set',
               },
             ].map((card) => (
               <Link
