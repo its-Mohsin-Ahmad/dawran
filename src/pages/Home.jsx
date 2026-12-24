@@ -56,8 +56,8 @@ export default function Home() {
   const [activeBrand, setActiveBrand] = useState(2);
   const carouselRef = useRef(null);
 
-  const bestSellers = PRODUCTS.filter((p) => p.bestSeller).slice(0, 8);
-  const newArrivals = PRODUCTS.filter((p) => p.newArrival).slice(0, 10);
+  const bestSellers = PRODUCTS.filter((p) => p.bestSeller);
+  const newArrivals = PRODUCTS.filter((p) => p.newArrival);
 
   const scrollCarousel = (dir) => {
     if (!carouselRef.current) return;
