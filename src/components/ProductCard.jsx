@@ -88,10 +88,21 @@ export default function ProductCard({ product, onQuickView }) {
               src={displayImage}
               alt={product.name}
               loading="lazy"
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 1.04 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              initial={{
+                clipPath: 'circle(0% at 0% 0%)',
+                opacity: 0.35,
+                scale: 0.96,
+              }}
+              animate={{
+                clipPath: 'circle(150% at 0% 0%)',
+                opacity: 1,
+                scale: 1,
+              }}
+              exit={{
+                opacity: 0,
+                transition: { duration: 0.35 },
+              }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="absolute inset-0 w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
             />
           </AnimatePresence>
