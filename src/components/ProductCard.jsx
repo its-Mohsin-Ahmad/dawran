@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, Eye, Star } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useToast } from '../context/ToastContext';
@@ -19,6 +19,16 @@ export default function ProductCard({ product, onQuickView }) {
   const activeColorObj = product.colors?.find((c) => c.name === selectedColor);
   const displayImage = activeColorObj?.image || product.images[0];
   const [prevImage, setPrevImage] = useState(displayImage);
+  const [hasSwitched, setHasSwitched] = useState(false);
+
+  useEffect(() => {
+    product.colors?.forEach((c) => {
+      if (c.image) {
+        const img = new Image();
+        img.src = c.image;
+      }
+    });
+  }, [product.colors]);
 
   const handleBuyNow = (e) => {
     e.preventDefault();
@@ -95,15 +105,16 @@ export default function ProductCard({ product, onQuickView }) {
             src={displayImage}
             alt={product.name}
             loading="lazy"
-            initial={{
-              clipPath: 'circle(0% at 0% 0%)',
-              scale: 0.97,
-            }}
+            initial={
+              hasSwitched
+                ? { clipPath: 'circle(0% at 0% 0%)', scale: 0.96 }
+                : false
+            }
             animate={{
               clipPath: 'circle(150% at 0% 0%)',
               scale: 1,
             }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             onAnimationComplete={() => setPrevImage(displayImage)}
             className="absolute inset-0 w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
           />
@@ -132,6 +143,8 @@ export default function ProductCard({ product, onQuickView }) {
             colors={product.colors}
             selectedColor={selectedColor}
             onSelect={(color) => {
+              setPrevImage(displayImage);
+              setHasSwitched(true);
               setSelectedColor(color);
               addToast(`Selected ${color} variant`, 'info');
             }}
