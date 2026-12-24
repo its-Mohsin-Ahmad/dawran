@@ -80,11 +80,11 @@ export const PRODUCTS = [
       '/images/watches/casio-5.png',
     ],
     colors: [
-      { name: 'Obsidian Black', hex: '#111418', image: '/images/watches/casio-1.png' },
-      { name: 'Midnight Blue', hex: '#21365C', image: '/images/watches/casio-2.png' },
-      { name: 'Charcoal Black', hex: '#0E0F0A', image: '/images/watches/casio-3.png' },
-      { name: 'Champagne Gold', hex: '#BB9B69', image: '/images/watches/casio-4.png' },
-      { name: 'Navy Blue', hex: '#203359', image: '/images/watches/casio-5.png' },
+      { name: 'Silver / Black Dial', hex: '#90908B', dialHex: '#1A1C21', image: '/images/watches/casio-1.png' },
+      { name: 'Silver / Blue Dial', hex: '#959592', dialHex: '#213860', image: '/images/watches/casio-2.png' },
+      { name: 'Silver / White Dial', hex: '#ADAEAB', dialHex: '#E7E7E9', image: '/images/watches/casio-3.png' },
+      { name: 'Gold / White Dial', hex: '#C7B189', dialHex: '#E7E7E6', image: '/images/watches/casio-4.png' },
+      { name: 'Silver / Navy Dial', hex: '#989895', dialHex: '#20355F', image: '/images/watches/casio-5.png' },
     ],
     specifications: {
       'Case Diameter': '40 mm',
@@ -128,12 +128,12 @@ export const PRODUCTS = [
       '/images/watches/casirui-6.png',
     ],
     colors: [
-      { name: 'Warm Bronze', hex: '#8D6E50', image: '/images/watches/casirui-1.png' },
-      { name: 'Espresso Brown', hex: '#5F4031', image: '/images/watches/casirui-2.png' },
-      { name: 'Sand Taupe', hex: '#8C7760', image: '/images/watches/casirui-3.png' },
-      { name: 'Antique Gold', hex: '#98784B', image: '/images/watches/casirui-4.png' },
-      { name: 'Dark Chestnut', hex: '#42271D', image: '/images/watches/casirui-5.png' },
-      { name: 'Obsidian Brown', hex: '#2D2014', image: '/images/watches/casirui-6.png' },
+      { name: 'Warm Bronze', hex: '#96795C', dialHex: '#AA926C', image: '/images/watches/casirui-1.png' },
+      { name: 'Espresso / Champagne', hex: '#756051', dialHex: '#8C8677', image: '/images/watches/casirui-2.png' },
+      { name: 'Taupe / Grey', hex: '#70645D', dialHex: '#8A867D', image: '/images/watches/casirui-3.png' },
+      { name: 'Charcoal / Gold', hex: '#383532', dialHex: '#90816A', image: '/images/watches/casirui-4.png' },
+      { name: 'Chestnut / Pearl', hex: '#64463C', dialHex: '#C3C0B9', image: '/images/watches/casirui-5.png' },
+      { name: 'Obsidian / Dark', hex: '#29292A', dialHex: '#383735', image: '/images/watches/casirui-6.png' },
     ],
     specifications: {
       'Case Diameter': '40 mm',
@@ -174,9 +174,9 @@ export const PRODUCTS = [
       '/images/watches/hublot-3.png',
     ],
     colors: [
-      { name: 'Slate Steel', hex: '#424F5E', image: '/images/watches/hublot-1.png' },
-      { name: 'Olive Green', hex: '#3C4630', image: '/images/watches/hublot-2.png' },
-      { name: 'Rose Gold', hex: '#BC8E62', image: '/images/watches/hublot-3.png' },
+      { name: 'Slate / Navy', hex: '#51576C', dialHex: '#3A475B', image: '/images/watches/hublot-1.png' },
+      { name: 'Olive / Sage', hex: '#636755', dialHex: '#575B4A', image: '/images/watches/hublot-2.png' },
+      { name: 'Rose Gold / Olive', hex: '#8A6149', dialHex: '#4E503E', image: '/images/watches/hublot-3.png' },
     ],
     specifications: {
       'Case Diameter': '42 mm',
@@ -219,11 +219,11 @@ export const PRODUCTS = [
       '/images/watches/lado-5.png',
     ],
     colors: [
-      { name: 'Royal Blue', hex: '#033671', image: '/images/watches/lado-1.png' },
-      { name: 'Forest Green', hex: '#244B2B', image: '/images/watches/lado-2.png' },
-      { name: 'Champagne Gold', hex: '#B69A6A', image: '/images/watches/lado-3.png' },
-      { name: 'Bronze Brown', hex: '#614137', image: '/images/watches/lado-4.png' },
-      { name: 'Midnight Navy', hex: '#212B41', image: '/images/watches/lado-5.png' },
+      { name: 'Silver / Royal Blue', hex: '#96979A', dialHex: '#073D74', image: '/images/watches/lado-1.png' },
+      { name: 'Silver / Forest Green', hex: '#969798', dialHex: '#315B34', image: '/images/watches/lado-2.png' },
+      { name: 'Champagne / Onyx', hex: '#9C9585', dialHex: '#2D2B28', image: '/images/watches/lado-3.png' },
+      { name: 'Bronze / Pearl', hex: '#907B69', dialHex: '#D5D4D2', image: '/images/watches/lado-4.png' },
+      { name: 'Gunmetal / Silver', hex: '#595856', dialHex: '#928F8B', image: '/images/watches/lado-5.png' },
     ],
     specifications: {
       'Case Diameter': '36 mm',
@@ -264,9 +264,9 @@ export const PRODUCTS = [
       '/images/watches/maturi-3.png',
     ],
     colors: [
-      { name: 'Emerald Green', hex: '#1A4032', image: '/images/watches/maturi-1.png' },
-      { name: 'Midnight Blue', hex: '#223655', image: '/images/watches/maturi-2.png' },
-      { name: 'Charcoal Black', hex: '#2A2A21', image: '/images/watches/maturi-3.png' },
+      { name: 'Emerald / Silver', hex: '#385046', dialHex: '#7D7B74', image: '/images/watches/maturi-1.png' },
+      { name: 'Midnight / Silver', hex: '#3C516D', dialHex: '#8B898B', image: '/images/watches/maturi-2.png' },
+      { name: 'Charcoal / Silver', hex: '#363637', dialHex: '#98948C', image: '/images/watches/maturi-3.png' },
     ],
     specifications: {
       'Case Diameter': '40 mm',
@@ -309,11 +309,11 @@ export const PRODUCTS = [
       '/images/watches/naviforce-5.png',
     ],
     colors: [
-      { name: 'Navy Blue', hex: '#23354E', image: '/images/watches/naviforce-1.png' },
-      { name: 'Olive Black', hex: '#202C20', image: '/images/watches/naviforce-2.png' },
-      { name: 'Matte Black', hex: '#0F1217', image: '/images/watches/naviforce-3.png' },
-      { name: 'Champagne Gold', hex: '#BC9C61', image: '/images/watches/naviforce-4.png' },
-      { name: 'Teal Blue', hex: '#167186', image: '/images/watches/naviforce-5.png' },
+      { name: 'Navy / Charcoal', hex: '#29384E', dialHex: '#26292E', image: '/images/watches/naviforce-1.png' },
+      { name: 'Olive / Black', hex: '#394437', dialHex: '#242527', image: '/images/watches/naviforce-2.png' },
+      { name: 'Gunmetal / Black', hex: '#3E4044', dialHex: '#29292B', image: '/images/watches/naviforce-3.png' },
+      { name: 'Dark Bronze', hex: '#2D2C2A', dialHex: '#373531', image: '/images/watches/naviforce-4.png' },
+      { name: 'Teal / Black', hex: '#1F5E6E', dialHex: '#212325', image: '/images/watches/naviforce-5.png' },
     ],
     specifications: {
       'Case Diameter': '44 mm',
@@ -354,9 +354,9 @@ export const PRODUCTS = [
       '/images/watches/rolex-couple-3.png',
     ],
     colors: [
-      { name: 'Champagne Gold', hex: '#B39053', image: '/images/watches/rolex-couple-1.png' },
-      { name: 'Classic Gold', hex: '#CEB06E', image: '/images/watches/rolex-couple-2.png' },
-      { name: 'Two-Tone Gold', hex: '#A3834A', image: '/images/watches/rolex-couple-3.png' },
+      { name: 'Champagne Gold', hex: '#B2A895', dialHex: '#B4A696', image: '/images/watches/rolex-couple-1.png' },
+      { name: 'Classic Gold', hex: '#B3A789', dialHex: '#B5A67E', image: '/images/watches/rolex-couple-2.png' },
+      { name: 'Two-Tone Gold', hex: '#9C9178', dialHex: '#7A6F46', image: '/images/watches/rolex-couple-3.png' },
     ],
     specifications: {
       'Case Diameter': '40 mm & 31 mm Pair',
