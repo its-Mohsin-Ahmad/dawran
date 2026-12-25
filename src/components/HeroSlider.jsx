@@ -24,6 +24,14 @@ export default function HeroSlider() {
     );
   }, [currentSlide.bgColor]);
 
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setPrevIndex(currentIndex);
+      setCurrentIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [currentIndex]);
+
   const goToSlide = (nextIdx) => {
     if (nextIdx === currentIndex) return;
     setIsAnimating(true);
