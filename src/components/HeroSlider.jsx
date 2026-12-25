@@ -114,24 +114,27 @@ export default function HeroSlider() {
   };
 
   return (
-    <div
-      className="px-3 sm:px-6 pt-3 pb-4 transition-all duration-700"
-      style={{
-        background: `linear-gradient(180deg, ${currentSlide.bgColor} 0%, ${currentSlide.bgColor}CC 70%, #F7F7F5 100%)`,
-      }}
-    >
+    <div className="px-3 sm:px-6 pt-3 pb-4 bg-[#F7F7F5]">
       <section
         className="relative w-full min-h-[74vh] lg:h-[74vh] rounded-2xl overflow-hidden flex items-center shadow-sm"
-        style={{ backgroundColor: prevSlide.bgColor }}
+        style={{
+          backgroundColor: prevSlide.bgColor,
+          backgroundImage:
+            'linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 45%, rgba(0,0,0,0.18) 100%)',
+        }}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
-      {/* Liquid Reveal Background Layer */}
-      <div
-        ref={liquidLayerRef}
-        className="absolute inset-0 z-0"
-        style={{ backgroundColor: currentSlide.bgColor }}
-      />
+        {/* Liquid Reveal Background Layer */}
+        <div
+          ref={liquidLayerRef}
+          className="absolute inset-0 z-0"
+          style={{
+            backgroundColor: currentSlide.bgColor,
+            backgroundImage:
+              'linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 45%, rgba(0,0,0,0.18) 100%)',
+          }}
+        />
 
       {/* Vertical Oversized Watermark Text (inspired by reference) */}
       <div
