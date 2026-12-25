@@ -110,61 +110,94 @@ export default function Navbar() {
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 relative">
             {/* Pill Search Bar */}
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search"
-              className="hidden md:flex items-center justify-between bg-white text-[#080808] rounded-full px-4 py-1.5 w-44 lg:w-56 shadow-sm hover:shadow transition-shadow cursor-pointer"
+              className="hidden md:flex items-center justify-between bg-white text-[#080808] rounded-full px-4 py-1 w-44 lg:w-52 shadow-sm hover:shadow transition-shadow cursor-pointer"
             >
               <span className="text-xs text-[#888888]">Search...</span>
-              <Search className="w-4 h-4 text-[#080808]" />
+              <Search className="w-3.5 h-3.5 text-[#080808]" />
             </button>
 
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search"
-              className="md:hidden p-2 text-[#F7F7F5] hover:text-[#C6A66B] transition-colors"
+              className="md:hidden p-1.5 text-[#F7F7F5] hover:text-[#C6A66B] transition-colors"
             >
-              <Search className="w-5 h-5" />
+              <Search className="w-4 h-4" />
             </button>
 
-            <Link
-              to="/wishlist"
-              aria-label="Wishlist"
-              className="relative p-2 text-[#F7F7F5] hover:text-[#C6A66B] transition-colors"
-            >
-              <Heart className="w-5 h-5" />
-              {wishlistCount > 0 && (
-                <span className="absolute top-1 right-0.5 w-4 h-4 rounded-full bg-[#C6A66B] text-[#080808] text-[10px] font-bold flex items-center justify-center">
-                  {wishlistCount}
-                </span>
-              )}
-            </Link>
-
-            <Link
-              to="/account"
-              aria-label="Account"
-              className="hidden sm:inline-flex p-2 text-[#F7F7F5] hover:text-[#C6A66B] transition-colors"
-            >
-              <User className="w-5 h-5" />
-            </Link>
-
+            {/* Cart Icon */}
             <button
               type="button"
               onClick={() => setIsDrawerOpen(true)}
               aria-label="Shopping bag"
-              className="relative p-2 text-[#F7F7F5] hover:text-[#C6A66B] transition-colors"
+              className="relative p-1.5 text-[#F7F7F5] hover:text-[#C6A66B] transition-colors cursor-pointer"
             >
-              <ShoppingBag className="w-5 h-5" />
+              <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
               {totalCount > 0 && (
-                <span className="absolute top-1 right-0.5 w-4 h-4 rounded-full bg-[#C6A66B] text-[#080808] text-[10px] font-bold flex items-center justify-center">
+                <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#C6A66B] text-[#080808] text-[10px] font-bold flex items-center justify-center">
                   {totalCount}
                 </span>
               )}
             </button>
+
+            {/* Animated 3-Line Hamburger */}
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-label="Menu"
+              className="p-1.5 flex flex-col justify-center items-center gap-[4px] w-8 h-8 cursor-pointer group"
+            >
+              <span
+                className={`block w-5 h-[1.8px] bg-[#F7F7F5] group-hover:bg-[#C6A66B] transition-all duration-300 ${
+                  mobileOpen ? 'rotate-45 translate-y-[5.8px]' : ''
+                }`}
+              />
+              <span
+                className={`block w-5 h-[1.8px] bg-[#F7F7F5] group-hover:bg-[#C6A66B] transition-all duration-300 ${
+                  mobileOpen ? 'opacity-0' : ''
+                }`}
+              />
+              <span
+                className={`block w-5 h-[1.8px] bg-[#F7F7F5] group-hover:bg-[#C6A66B] transition-all duration-300 ${
+                  mobileOpen ? '-rotate-45 -translate-y-[5.8px]' : ''
+                }`}
+              />
+            </button>
+
+            {/* Desktop Quick Menu (Profile & Favorites) */}
+            {mobileOpen && (
+              <div className="hidden lg:block absolute right-0 top-full mt-2 w-56 bg-white text-[#080808] rounded-xl shadow-2xl border border-[#EEEEEC] py-2 z-50">
+                <Link
+                  to="/account"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium hover:bg-[#F7F7F5] transition-colors"
+                >
+                  <User className="w-4 h-4 text-[#080808]" />
+                  <span>Profile</span>
+                </Link>
+                <Link
+                  to="/wishlist"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-between px-4 py-2.5 text-sm font-medium hover:bg-[#F7F7F5] transition-colors"
+                >
+                  <span className="flex items-center gap-3">
+                    <Heart className="w-4 h-4 text-[#080808]" />
+                    <span>Favorites</span>
+                  </span>
+                  {wishlistCount > 0 && (
+                    <span className="px-2 py-0.5 rounded-full bg-[#C6A66B] text-[#080808] text-[10px] font-bold">
+                      {wishlistCount}
+                    </span>
+                  )}
+                </Link>
+              </div>
+            )}
           </div>
         </div>
 
