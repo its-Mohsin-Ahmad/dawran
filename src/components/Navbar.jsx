@@ -3,7 +3,7 @@ import { Link, NavLink } from 'react-router-dom';
 import {
   Search,
   Heart,
-  ShoppingBag,
+  ShoppingCart,
   User,
   Menu,
   X,
@@ -110,7 +110,7 @@ export default function Navbar() {
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-2 sm:gap-3 relative">
+          <div className="flex items-center gap-4 sm:gap-5 relative lg:ml-8">
             {/* Pill Search Bar */}
             <button
               type="button"
@@ -138,7 +138,7 @@ export default function Navbar() {
               aria-label="Shopping bag"
               className="relative p-1.5 text-[#F7F7F5] hover:text-[#C6A66B] transition-colors cursor-pointer"
             >
-              <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
+              <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5" />
               {totalCount > 0 && (
                 <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#C6A66B] text-[#080808] text-[10px] font-bold flex items-center justify-center">
                   {totalCount}
