@@ -36,9 +36,15 @@ export default function Navbar() {
     };
   }, []);
 
+  const isLightNav = !scrolled && heroBg === '#EAE5DC';
+
   const navLinkClass = ({ isActive }) =>
     `text-xs lg:text-[13px] font-medium tracking-[0.04em] transition-colors py-2 ${
-      isActive ? 'text-[#C6A66B]' : 'text-[#F7F7F5] hover:text-[#C6A66B]'
+      isActive
+        ? 'text-[#C6A66B]'
+        : isLightNav
+        ? 'text-[#080808] hover:text-[#C6A66B]'
+        : 'text-[#F7F7F5] hover:text-[#C6A66B]'
     }`;
 
   return (
@@ -58,7 +64,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="lg:hidden p-2 -ml-2 text-[#F7F7F5]"
+            className={`lg:hidden p-2 -ml-2 ${isLightNav ? 'text-[#080808]' : 'text-[#F7F7F5]'}`}
             aria-label="Open menu"
           >
             <Menu className="w-5 h-5" />
@@ -66,7 +72,7 @@ export default function Navbar() {
 
           {/* Logo */}
           <Link to="/" className="shrink-0">
-            <DawranLogo dark />
+            <DawranLogo dark={!isLightNav} />
           </Link>
 
           {/* Desktop Navigation */}
@@ -83,7 +89,11 @@ export default function Navbar() {
                 to="/shop"
                 className={({ isActive }) =>
                   `inline-flex items-center gap-1 text-xs lg:text-[13px] font-medium tracking-[0.04em] transition-colors py-2 ${
-                    isActive ? 'text-[#C6A66B]' : 'text-[#F7F7F5] hover:text-[#C6A66B]'
+                    isActive
+                      ? 'text-[#C6A66B]'
+                      : isLightNav
+                      ? 'text-[#080808] hover:text-[#C6A66B]'
+                      : 'text-[#F7F7F5] hover:text-[#C6A66B]'
                   }`
                 }
               >
@@ -126,7 +136,9 @@ export default function Navbar() {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search"
-              className="md:hidden p-1.5 text-[#F7F7F5] hover:text-[#C6A66B] transition-colors"
+              className={`md:hidden p-1.5 hover:text-[#C6A66B] transition-colors ${
+                isLightNav ? 'text-[#080808]' : 'text-[#F7F7F5]'
+              }`}
             >
               <Search className="w-4 h-4" />
             </button>
@@ -136,7 +148,9 @@ export default function Navbar() {
               type="button"
               onClick={() => setIsDrawerOpen(true)}
               aria-label="Shopping bag"
-              className="relative p-1.5 text-[#F7F7F5] hover:text-[#C6A66B] transition-colors cursor-pointer"
+              className={`relative p-1.5 hover:text-[#C6A66B] transition-colors cursor-pointer ${
+                isLightNav ? 'text-[#080808]' : 'text-[#F7F7F5]'
+              }`}
             >
               <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5" />
               {totalCount > 0 && (
@@ -154,19 +168,19 @@ export default function Navbar() {
               className="p-1.5 flex flex-col justify-center items-center gap-[4px] w-8 h-8 cursor-pointer group"
             >
               <span
-                className={`block w-5 h-[1.8px] bg-[#F7F7F5] group-hover:bg-[#C6A66B] transition-all duration-300 ${
-                  mobileOpen ? 'rotate-45 translate-y-[5.8px]' : ''
-                }`}
+                className={`block w-5 h-[1.8px] group-hover:bg-[#C6A66B] transition-all duration-300 ${
+                  isLightNav ? 'bg-[#080808]' : 'bg-[#F7F7F5]'
+                } ${mobileOpen ? 'rotate-45 translate-y-[5.8px]' : ''}`}
               />
               <span
-                className={`block w-5 h-[1.8px] bg-[#F7F7F5] group-hover:bg-[#C6A66B] transition-all duration-300 ${
-                  mobileOpen ? 'opacity-0' : ''
-                }`}
+                className={`block w-5 h-[1.8px] group-hover:bg-[#C6A66B] transition-all duration-300 ${
+                  isLightNav ? 'bg-[#080808]' : 'bg-[#F7F7F5]'
+                } ${mobileOpen ? 'opacity-0' : ''}`}
               />
               <span
-                className={`block w-5 h-[1.8px] bg-[#F7F7F5] group-hover:bg-[#C6A66B] transition-all duration-300 ${
-                  mobileOpen ? '-rotate-45 -translate-y-[5.8px]' : ''
-                }`}
+                className={`block w-5 h-[1.8px] group-hover:bg-[#C6A66B] transition-all duration-300 ${
+                  isLightNav ? 'bg-[#080808]' : 'bg-[#F7F7F5]'
+                } ${mobileOpen ? '-rotate-45 -translate-y-[5.8px]' : ''}`}
               />
             </button>
 
