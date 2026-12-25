@@ -59,3 +59,16 @@
   transform-style: preserve-3d;
   filter: drop-shadow(0 28px 36px rgba(8, 8, 8, 0.22));
 }
+
+@keyframes floatUpDown {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float-y {
+  animation: floatUpDown 3.2s ease-in-out infinite;
+}

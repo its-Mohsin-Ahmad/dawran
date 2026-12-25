@@ -72,7 +72,36 @@ export default function Home() {
       {/* B. Cinematic Liquid Hero Slider */}
       <HeroSlider />
 
-      {/* C. Top 2-Column Promotional Banners (matching reference) */}
+      {/* C. Brand Circles Strip (Directly Below Hero with Up-Down Float Animation) */}
+      <section className="bg-white py-8 border-b border-[#EEEEEC]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-6">
+            {CATEGORY_CIRCLES.map((cat, idx) => (
+              <Link
+                key={cat.label}
+                to={cat.to}
+                className="group flex flex-col items-center text-center gap-2.5"
+              >
+                <div
+                  className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#F7F7F5] border border-[#EEEEEC] group-hover:border-[#C6A66B] p-3 flex items-center justify-center transition-all duration-300 group-hover:shadow-md animate-float-y"
+                  style={{ animationDelay: `${idx * 0.28}s` }}
+                >
+                  <img
+                    src={cat.image}
+                    alt={cat.label}
+                    className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"
+                  />
+                </div>
+                <span className="text-xs sm:text-sm font-medium text-[#080808] group-hover:text-[#C6A66B] transition-colors">
+                  {cat.label}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* D. Top 2-Column Promotional Banners */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="bg-[#EEEEEC] rounded-xl p-8 flex items-center justify-between gap-4 overflow-hidden group">
@@ -125,35 +154,6 @@ export default function Home() {
               alt="DAWRAN Elite Midnight"
               className="w-32 sm:w-44 h-auto object-contain group-hover:scale-105 transition-transform duration-500"
             />
-          </div>
-        </div>
-      </section>
-
-      {/* D. Categories ("Find Things You'll Love") */}
-      <section className="bg-white py-12 border-y border-[#EEEEEC]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-heading text-2xl sm:text-3xl font-bold text-center text-[#080808] mb-10">
-            Find Things You&apos;ll Love
-          </h2>
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-6">
-            {CATEGORY_CIRCLES.map((cat) => (
-              <Link
-                key={cat.label}
-                to={cat.to}
-                className="group flex flex-col items-center text-center gap-3"
-              >
-                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#F7F7F5] border border-[#EEEEEC] group-hover:border-[#C6A66B] p-3 flex items-center justify-center transition-all duration-300 group-hover:shadow-md">
-                  <img
-                    src={cat.image}
-                    alt={cat.label}
-                    className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"
-                  />
-                </div>
-                <span className="text-xs sm:text-sm font-medium text-[#080808] group-hover:text-[#C6A66B] transition-colors">
-                  {cat.label}
-                </span>
-              </Link>
-            ))}
           </div>
         </div>
       </section>
