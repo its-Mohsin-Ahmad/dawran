@@ -108,7 +108,12 @@ export default function HeroSlider() {
   };
 
   return (
-    <div className="px-3 sm:px-6 pt-3">
+    <div
+      className="px-3 sm:px-6 pt-3 pb-4 transition-all duration-700"
+      style={{
+        background: `linear-gradient(180deg, ${currentSlide.bgColor} 0%, ${currentSlide.bgColor}CC 70%, #F7F7F5 100%)`,
+      }}
+    >
       <section
         className="relative w-full min-h-[68vh] lg:h-[68vh] rounded-2xl overflow-hidden flex items-center shadow-sm"
         style={{ backgroundColor: prevSlide.bgColor }}
