@@ -82,7 +82,7 @@ export default function Wallets() {
         }}
       >
         <section
-          className="relative w-full aspect-[3/4] sm:aspect-[21/9] sm:max-h-[74vh] rounded-2xl overflow-hidden flex items-center shadow-sm"
+          className="relative w-full min-h-[74vh] lg:h-[74vh] rounded-2xl overflow-hidden flex items-center shadow-sm"
           style={{ backgroundColor: prevSlide.bgColor }}
         >
           <picture className="absolute inset-0 w-full h-full">
