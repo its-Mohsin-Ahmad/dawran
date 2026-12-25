@@ -19,7 +19,7 @@ export default function HeroSlider() {
   const prevSlide = HERO_SLIDES[prevIndex];
 
   const goToSlide = (nextIdx) => {
-    if (isAnimating || nextIdx === currentIndex) return;
+    if (nextIdx === currentIndex) return;
     setIsAnimating(true);
     setPrevIndex(currentIndex);
     setCurrentIndex(nextIdx);
@@ -205,11 +205,7 @@ export default function HeroSlider() {
             <img
               src={currentSlide.image}
               alt={currentSlide.name}
-              className={`h-auto object-contain select-none ${
-                currentSlide.slug === 'dawran-royal-integrated'
-                  ? 'w-52 sm:w-64 lg:w-80'
-                  : 'w-40 sm:w-52 lg:w-64'
-              }`}
+              className="w-52 sm:w-68 lg:w-80 h-auto object-contain select-none"
             />
           </div>
         </div>
