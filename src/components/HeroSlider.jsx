@@ -170,7 +170,10 @@ export default function HeroSlider() {
             <span>{currentSlide.seriesLabel}</span>
           </div>
 
-          <h1 className="font-heading text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.05]">
+          <h1
+            className="text-3xl sm:text-5xl lg:text-[52px] font-medium tracking-[0.08em] uppercase leading-[1.05]"
+            style={{ fontFamily: '"Space Grotesk", sans-serif' }}
+          >
             {currentSlide.name}
           </h1>
 
