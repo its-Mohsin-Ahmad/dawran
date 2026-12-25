@@ -109,7 +109,7 @@ export default function Home() {
       {/* D. Top 2-Column Promotional Banners */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-[#EEEEEC] rounded-xl p-8 flex items-center justify-between gap-4 overflow-hidden group">
+          <div className="bg-gradient-to-br from-[#F7F7F5] via-[#EFECE6] to-[#E3DFD6] rounded-xl p-8 flex items-center justify-between gap-4 overflow-hidden group">
             <div className="space-y-2.5 max-w-xs">
               <span className="text-[11px] uppercase tracking-[0.18em] text-[#C6A66B] font-bold">
                 Best Deal
@@ -118,7 +118,7 @@ export default function Home() {
                 TIME IS YOUR SIGNATURE
               </h2>
               <p className="text-sm text-[#555555]">
-                Up to 17% off on our Series 1 Obsidian Ceramic edition.
+                Up to 17% off on our F.R.M Yachting Emerald Diamond edition.
               </p>
               <Link
                 to="/shop"
@@ -129,13 +129,13 @@ export default function Home() {
               </Link>
             </div>
             <img
-              src="/images/watches/watch-obsidian-black.png"
-              alt="DAWRAN Obsidian"
-              className="w-32 sm:w-44 h-auto object-contain group-hover:scale-105 transition-transform duration-500"
+              src="/images/watches/promo-frm-green.jpg"
+              alt="F.R.M Yachting Emerald"
+              className="w-32 sm:w-44 h-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-500"
             />
           </div>
 
-          <div className="bg-[#EEEEEC] rounded-xl p-8 flex items-center justify-between gap-4 overflow-hidden group">
+          <div className="bg-gradient-to-br from-[#F7F7F5] via-[#E9EEF5] to-[#DCE4F0] rounded-xl p-8 flex items-center justify-between gap-4 overflow-hidden group">
             <div className="space-y-2.5 max-w-xs">
               <span className="text-[11px] uppercase tracking-[0.18em] text-[#C6A66B] font-bold">
                 New Arrival
@@ -144,10 +144,10 @@ export default function Home() {
                 DISCOVER TIMELESS ELEGANCE
               </h2>
               <p className="text-sm text-[#555555]">
-                Explore the new Elite Midnight Blue Automatic Fusion.
+                Explore the new Bugatti Rose Gold &amp; Cobalt Skeleton.
               </p>
               <Link
-                to="/collections/elite"
+                to="/product/dawran-bugatti"
                 className="inline-flex items-center gap-2 bg-[#080808] text-[#F7F7F5] text-xs uppercase tracking-[0.14em] font-semibold px-5 py-2.5 rounded mt-2 hover:bg-[#171717] transition-colors"
               >
                 <span>Explore</span>
@@ -155,9 +155,9 @@ export default function Home() {
               </Link>
             </div>
             <img
-              src="/images/watches/watch-midnight-blue.png"
-              alt="DAWRAN Elite Midnight"
-              className="w-32 sm:w-44 h-auto object-contain group-hover:scale-105 transition-transform duration-500"
+              src="/images/watches/promo-bugatti-blue.jpg"
+              alt="DAWRAN Bugatti Rose Gold"
+              className="w-32 sm:w-44 h-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-500"
             />
           </div>
         </div>

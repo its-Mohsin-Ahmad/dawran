@@ -60,16 +60,6 @@ export default function Navbar() {
         onMouseLeave={() => setActiveMega(null)}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
-          {/* Mobile menu button */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen(true)}
-            className={`lg:hidden p-2 -ml-2 ${isLightNav ? 'text-[#080808]' : 'text-[#F7F7F5]'}`}
-            aria-label="Open menu"
-          >
-            <Menu className="w-5 h-5" />
-          </button>
-
           {/* Logo */}
           <Link to="/" className="shrink-0">
             <DawranLogo dark={!isLightNav} />
