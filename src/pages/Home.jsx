@@ -17,12 +17,12 @@ import { PRODUCTS } from '../data/products';
 import { COLLECTIONS } from '../data/collections';
 
 const CATEGORY_CIRCLES = [
-  { label: 'French Muller', to: '/product/dawran-french-muller', image: '/images/watches/fm-red.png', bg: '#FADBD8' },
-  { label: 'Casio', to: '/product/dawran-casio-original', image: '/images/watches/casio-1.png', bg: '#E5E7EB' },
-  { label: 'Hublot', to: '/product/dawran-hublot-edition', image: '/images/watches/hublot-1.png', bg: '#DCE3EA' },
-  { label: 'Lado', to: '/product/dawran-lado', image: '/images/watches/lado-1.png', bg: '#D6E4F0' },
-  { label: 'Naviforce', to: '/product/dawran-naviforce', image: '/images/watches/naviforce-1.png', bg: '#D9E2EC' },
-  { label: 'Rolex Couple', to: '/product/dawran-rolex-couple-set', image: '/images/watches/rolex-couple-1.png', bg: '#F2E7D5' },
+  { label: 'French Muller', to: '/product/dawran-french-muller', image: '/images/watches/fm-red.png', bg: 'linear-gradient(135deg, #D63838 0%, #6E1414 100%)' },
+  { label: 'Casio', to: '/product/dawran-casio-original', image: '/images/watches/casio-1.png', bg: 'linear-gradient(135deg, #4B5563 0%, #111827 100%)' },
+  { label: 'Hublot', to: '/product/dawran-hublot-edition', image: '/images/watches/hublot-1.png', bg: 'linear-gradient(135deg, #475569 0%, #1E293B 100%)' },
+  { label: 'Lado', to: '/product/dawran-lado', image: '/images/watches/lado-1.png', bg: 'linear-gradient(135deg, #1D4ED8 0%, #0A1E4A 100%)' },
+  { label: 'Naviforce', to: '/product/dawran-naviforce', image: '/images/watches/naviforce-1.png', bg: 'linear-gradient(135deg, #334E68 0%, #102A43 100%)' },
+  { label: 'Rolex Couple', to: '/product/dawran-rolex-couple-set', image: '/images/watches/rolex-couple-1.png', bg: 'linear-gradient(135deg, #C6A66B 0%, #6E5322 100%)' },
 ];
 
 const SAMPLE_REVIEWS = [
@@ -84,16 +84,16 @@ export default function Home() {
               >
                 <div className="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
                   <div
-                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full animate-circle-shrink transition-transform duration-300"
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full animate-circle-shrink transition-transform duration-300 shadow-inner"
                     style={{
-                      backgroundColor: cat.bg,
+                      background: cat.bg,
                       animationDelay: `${idx * 0.25}s`,
                     }}
                   />
                   <img
                     src={cat.image}
                     alt={cat.label}
-                    className="absolute w-22 h-22 sm:w-26 sm:h-26 object-contain animate-watch-pulse drop-shadow-md"
+                    className="absolute w-20 h-20 sm:w-23 sm:h-23 object-contain animate-watch-pulse drop-shadow-md"
                     style={{ animationDelay: `${idx * 0.25}s` }}
                   />
                 </div>
