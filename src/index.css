@@ -60,15 +60,28 @@
   filter: drop-shadow(0 28px 36px rgba(8, 8, 8, 0.22));
 }
 
-@keyframes floatUpDown {
+@keyframes watchPulse {
   0%, 100% {
-    transform: translateY(0px);
+    transform: scale(1);
   }
   50% {
-    transform: translateY(-7px);
+    transform: scale(1.1);
   }
 }
 
-.animate-float-y {
-  animation: floatUpDown 3.2s ease-in-out infinite;
+@keyframes circleShrink {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.88);
+  }
+}
+
+.animate-watch-pulse {
+  animation: watchPulse 2.8s ease-in-out infinite;
+}
+
+.animate-circle-shrink {
+  animation: circleShrink 2.8s ease-in-out infinite;
 }

@@ -17,12 +17,12 @@ import { PRODUCTS } from '../data/products';
 import { COLLECTIONS } from '../data/collections';
 
 const CATEGORY_CIRCLES = [
-  { label: 'French Muller', to: '/product/dawran-french-muller', image: '/images/watches/fm-red.png' },
-  { label: 'Casio', to: '/product/dawran-casio-original', image: '/images/watches/casio-1.png' },
-  { label: 'Hublot', to: '/product/dawran-hublot-edition', image: '/images/watches/hublot-1.png' },
-  { label: 'Lado', to: '/product/dawran-lado', image: '/images/watches/lado-1.png' },
-  { label: 'Naviforce', to: '/product/dawran-naviforce', image: '/images/watches/naviforce-1.png' },
-  { label: 'Rolex Couple', to: '/product/dawran-rolex-couple-set', image: '/images/watches/rolex-couple-1.png' },
+  { label: 'French Muller', to: '/product/dawran-french-muller', image: '/images/watches/fm-red.png', bg: '#FADBD8' },
+  { label: 'Casio', to: '/product/dawran-casio-original', image: '/images/watches/casio-1.png', bg: '#E5E7EB' },
+  { label: 'Hublot', to: '/product/dawran-hublot-edition', image: '/images/watches/hublot-1.png', bg: '#DCE3EA' },
+  { label: 'Lado', to: '/product/dawran-lado', image: '/images/watches/lado-1.png', bg: '#D6E4F0' },
+  { label: 'Naviforce', to: '/product/dawran-naviforce', image: '/images/watches/naviforce-1.png', bg: '#D9E2EC' },
+  { label: 'Rolex Couple', to: '/product/dawran-rolex-couple-set', image: '/images/watches/rolex-couple-1.png', bg: '#F2E7D5' },
 ];
 
 const SAMPLE_REVIEWS = [
@@ -82,14 +82,19 @@ export default function Home() {
                 to={cat.to}
                 className="group flex flex-col items-center text-center gap-2.5"
               >
-                <div
-                  className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#F7F7F5] border border-[#EEEEEC] group-hover:border-[#C6A66B] p-3 flex items-center justify-center transition-all duration-300 group-hover:shadow-md animate-float-y"
-                  style={{ animationDelay: `${idx * 0.28}s` }}
-                >
+                <div className="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
+                  <div
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full animate-circle-shrink transition-transform duration-300"
+                    style={{
+                      backgroundColor: cat.bg,
+                      animationDelay: `${idx * 0.25}s`,
+                    }}
+                  />
                   <img
                     src={cat.image}
                     alt={cat.label}
-                    className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"
+                    className="absolute w-22 h-22 sm:w-26 sm:h-26 object-contain animate-watch-pulse drop-shadow-md"
+                    style={{ animationDelay: `${idx * 0.25}s` }}
                   />
                 </div>
                 <span className="text-xs sm:text-sm font-medium text-[#080808] group-hover:text-[#C6A66B] transition-colors">
