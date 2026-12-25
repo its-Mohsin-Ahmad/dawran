@@ -80,35 +80,18 @@ export default function Navbar() {
                   }`
                 }
               >
-                <span>Shop</span>
+                <span>Watches</span>
                 <ChevronDown className="w-3.5 h-3.5" />
               </NavLink>
             </div>
 
-            <NavLink to="/collections/men" className={navLinkClass}>
-              Men&apos;s Watches
+            <NavLink to="/collections" className={navLinkClass}>
+              Wallets
             </NavLink>
 
-            <NavLink to="/collections/women" className={navLinkClass}>
-              Women&apos;s Watches
+            <NavLink to="/shop" className={navLinkClass}>
+              All Products
             </NavLink>
-
-            <div
-              className="relative"
-              onMouseEnter={() => setActiveMega('collections')}
-            >
-              <NavLink
-                to="/collections"
-                className={({ isActive }) =>
-                  `inline-flex items-center gap-1 text-xs lg:text-[13px] font-medium tracking-[0.04em] transition-colors py-2 ${
-                    isActive ? 'text-[#C6A66B]' : 'text-[#F7F7F5] hover:text-[#C6A66B]'
-                  }`
-                }
-              >
-                <span>Collections</span>
-                <ChevronDown className="w-3.5 h-3.5" />
-              </NavLink>
-            </div>
 
             <NavLink to="/about" className={navLinkClass}>
               About
@@ -331,19 +314,16 @@ export default function Navbar() {
                   Home
                 </Link>
                 <Link to="/shop" onClick={() => setMobileOpen(false)}>
-                  Shop All Watches
-                </Link>
-                <Link to="/collections/men" onClick={() => setMobileOpen(false)}>
-                  Men&apos;s Watches
-                </Link>
-                <Link to="/collections/women" onClick={() => setMobileOpen(false)}>
-                  Women&apos;s Watches
+                  Watches
                 </Link>
                 <Link to="/collections" onClick={() => setMobileOpen(false)}>
-                  Collections
+                  Wallets
+                </Link>
+                <Link to="/shop" onClick={() => setMobileOpen(false)}>
+                  All Products
                 </Link>
                 <Link to="/about" onClick={() => setMobileOpen(false)}>
-                  About DAWRAN
+                  About
                 </Link>
                 <Link to="/contact" onClick={() => setMobileOpen(false)}>
                   Contact
