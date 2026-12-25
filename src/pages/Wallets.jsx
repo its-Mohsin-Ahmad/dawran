@@ -7,7 +7,7 @@ const WALLET_SLIDES = [
     id: 'wallet-1',
     name: 'DAWRAN WALLETS — Everyday Carry',
     image: '/images/wallets/wallet-hero-1.jpg',
-    bgColor: '#E8ECEB',
+    bgColor: '#54A39D',
   },
   {
     id: 'wallet-2',
@@ -19,7 +19,7 @@ const WALLET_SLIDES = [
     id: 'wallet-3',
     name: 'DAWRAN WALLETS — Everyday Elegance',
     image: '/images/wallets/wallet-hero-3.jpg',
-    bgColor: '#D6E4EA',
+    bgColor: '#6D8C2B',
   },
   {
     id: 'wallet-4',
