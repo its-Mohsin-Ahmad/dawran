@@ -78,13 +78,13 @@ export default function Wallets() {
         }}
       >
         <section
-          className="relative w-full aspect-[16/9] max-h-[74vh] rounded-2xl overflow-hidden flex items-center shadow-sm"
+          className="relative w-full aspect-[21/9] min-h-[260px] max-h-[74vh] rounded-2xl overflow-hidden flex items-center shadow-sm"
           style={{ backgroundColor: prevSlide.bgColor }}
         >
           <img
             src={prevSlide.image}
             alt={prevSlide.name}
-            className="absolute inset-0 w-full h-full object-contain"
+            className="absolute inset-0 w-full h-full object-cover"
           />
           <div
             ref={liquidLayerRef}
@@ -94,7 +94,7 @@ export default function Wallets() {
             <img
               src={currentSlide.image}
               alt={currentSlide.name}
-              className="w-full h-full object-contain"
+              className="w-full h-full object-cover"
             />
           </div>
 
