@@ -102,7 +102,7 @@ export default function Navbar() {
               </NavLink>
             </div>
 
-            <NavLink to="/collections" className={navLinkClass}>
+            <NavLink to="/wallets" className={navLinkClass}>
               Wallets
             </NavLink>
 
@@ -381,7 +381,7 @@ export default function Navbar() {
                 <Link to="/shop" onClick={() => setMobileOpen(false)}>
                   Watches
                 </Link>
-                <Link to="/collections" onClick={() => setMobileOpen(false)}>
+                <Link to="/wallets" onClick={() => setMobileOpen(false)}>
                   Wallets
                 </Link>
                 <Link to="/shop" onClick={() => setMobileOpen(false)}>

@@ -10,6 +10,7 @@ import CartDrawer from './components/CartDrawer';
 import ToastContainer from './components/Toast';
 
 import Home from './pages/Home';
+import Wallets from './pages/Wallets';
 import Shop from './pages/Shop';
 import MenCollection from './pages/MenCollection';
 import WomenCollection from './pages/WomenCollection';
@@ -73,6 +74,7 @@ export default function App() {
               <main className="flex-1">
                 <Routes>
                   <Route path="/" element={<Home />} />
+                  <Route path="/wallets" element={<Wallets />} />
                   <Route path="/shop" element={<Shop />} />
                   <Route path="/collections" element={<Collections />} />
                   <Route path="/collections/men" element={<MenCollection />} />
