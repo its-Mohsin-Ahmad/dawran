@@ -42,7 +42,7 @@ export default function Navbar() {
         className={`sticky top-0 z-50 transition-all duration-300 ${
           scrolled
             ? 'bg-[#080808]/85 backdrop-blur-xl shadow-lg border-b border-white/10'
-            : 'bg-[#080808]/95 backdrop-blur-md border-b border-white/10'
+            : 'bg-transparent'
         }`}
         onMouseLeave={() => setActiveMega(null)}
       >
