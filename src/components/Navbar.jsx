@@ -39,10 +39,10 @@ export default function Navbar() {
     <>
       {/* Main Sticky Navbar */}
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 rounded-b-2xl border-b border-white/15 backdrop-blur-xl ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'bg-[#080808]/65 shadow-xl'
-            : 'bg-[#080808]/55 shadow-lg'
+            ? 'bg-[#080808]/75 backdrop-blur-xl shadow-lg rounded-b-2xl border-b border-white/10'
+            : 'bg-transparent'
         }`}
         onMouseLeave={() => setActiveMega(null)}
       >
@@ -104,11 +104,22 @@ export default function Navbar() {
 
           {/* Right Actions */}
           <div className="flex items-center gap-2 sm:gap-3">
+            {/* Pill Search Bar */}
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search"
-              className="p-2 text-[#F7F7F5] hover:text-[#C6A66B] transition-colors"
+              className="hidden md:flex items-center justify-between bg-white text-[#080808] rounded-full px-4 py-1.5 w-44 lg:w-56 shadow-sm hover:shadow transition-shadow cursor-pointer"
+            >
+              <span className="text-xs text-[#888888]">Search...</span>
+              <Search className="w-4 h-4 text-[#080808]" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search"
+              className="md:hidden p-2 text-[#F7F7F5] hover:text-[#C6A66B] transition-colors"
             >
               <Search className="w-5 h-5" />
             </button>
