@@ -7,24 +7,28 @@ const WALLET_SLIDES = [
     id: 'wallet-1',
     name: 'DAWRAN WALLETS — Everyday Carry',
     image: '/images/wallets/wallet-hero-1.jpg',
+    mobileImage: '/images/wallets/wallet-mobile-1.jpg',
     bgColor: '#54A39D',
   },
   {
     id: 'wallet-2',
     name: 'DAWRAN WALLETS — Handcrafted Leather',
     image: '/images/wallets/wallet-hero-2.jpg',
+    mobileImage: '/images/wallets/wallet-mobile-2.jpg',
     bgColor: '#3E412A',
   },
   {
     id: 'wallet-3',
     name: 'DAWRAN WALLETS — Everyday Elegance',
     image: '/images/wallets/wallet-hero-3.jpg',
+    mobileImage: '/images/wallets/wallet-mobile-3.jpg',
     bgColor: '#6D8C2B',
   },
   {
     id: 'wallet-4',
     name: 'DAWRAN WALLETS — Collection',
     image: '/images/wallets/wallet-hero-4.jpg',
+    mobileImage: '/images/wallets/wallet-mobile-4.jpg',
     bgColor: '#2E322D',
   },
 ];
@@ -78,24 +82,30 @@ export default function Wallets() {
         }}
       >
         <section
-          className="relative w-full aspect-[21/9] min-h-[260px] max-h-[74vh] rounded-2xl overflow-hidden flex items-center shadow-sm"
+          className="relative w-full aspect-[3/4] sm:aspect-[21/9] sm:max-h-[74vh] rounded-2xl overflow-hidden flex items-center shadow-sm"
           style={{ backgroundColor: prevSlide.bgColor }}
         >
-          <img
-            src={prevSlide.image}
-            alt={prevSlide.name}
-            className="absolute inset-0 w-full h-full object-cover"
-          />
+          <picture className="absolute inset-0 w-full h-full">
+            <source media="(max-width: 639px)" srcSet={prevSlide.mobileImage} />
+            <img
+              src={prevSlide.image}
+              alt={prevSlide.name}
+              className="w-full h-full object-cover"
+            />
+          </picture>
           <div
             ref={liquidLayerRef}
             className="absolute inset-0 z-10"
             style={{ backgroundColor: currentSlide.bgColor }}
           >
-            <img
-              src={currentSlide.image}
-              alt={currentSlide.name}
-              className="w-full h-full object-cover"
-            />
+            <picture className="w-full h-full block">
+              <source media="(max-width: 639px)" srcSet={currentSlide.mobileImage} />
+              <img
+                src={currentSlide.image}
+                alt={currentSlide.name}
+                className="w-full h-full object-cover"
+              />
+            </picture>
           </div>
 
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3">
