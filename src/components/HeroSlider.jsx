@@ -18,6 +18,12 @@ export default function HeroSlider() {
   const currentSlide = HERO_SLIDES[currentIndex];
   const prevSlide = HERO_SLIDES[prevIndex];
 
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent('dawran-hero-color', { detail: currentSlide.bgColor })
+    );
+  }, [currentSlide.bgColor]);
+
   const goToSlide = (nextIdx) => {
     if (nextIdx === currentIndex) return;
     setIsAnimating(true);
@@ -115,7 +121,7 @@ export default function HeroSlider() {
       }}
     >
       <section
-        className="relative w-full min-h-[68vh] lg:h-[68vh] rounded-2xl overflow-hidden flex items-center shadow-sm"
+        className="relative w-full min-h-[74vh] lg:h-[74vh] rounded-2xl overflow-hidden flex items-center shadow-sm"
         style={{ backgroundColor: prevSlide.bgColor }}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}

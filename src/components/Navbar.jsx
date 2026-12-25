@@ -23,11 +23,17 @@ export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeMega, setActiveMega] = useState(null);
   const [scrolled, setScrolled] = useState(false);
+  const [heroBg, setHeroBg] = useState('#132A22');
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
+    const onHeroColor = (e) => setHeroBg(e.detail || '#132A22');
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('dawran-hero-color', onHeroColor);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('dawran-hero-color', onHeroColor);
+    };
   }, []);
 
   const navLinkClass = ({ isActive }) =>
@@ -39,11 +45,12 @@ export default function Navbar() {
     <>
       {/* Main Sticky Navbar */}
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${
+        className={`sticky top-0 z-50 transition-all duration-700 ${
           scrolled
             ? 'bg-[#080808]/85 backdrop-blur-xl shadow-lg border-b border-white/10'
-            : 'bg-transparent'
+            : ''
         }`}
+        style={!scrolled ? { backgroundColor: heroBg } : undefined}
         onMouseLeave={() => setActiveMega(null)}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
