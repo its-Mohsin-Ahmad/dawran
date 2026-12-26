@@ -107,15 +107,14 @@ export default function ProductCard({ product, onQuickView }) {
             loading="lazy"
             initial={
               hasSwitched
-                ? { clipPath: 'circle(0% at 0% 0%)', opacity: 0.45, scale: 0.96 }
+                ? { clipPath: 'circle(0% at 0% 0%)', opacity: 0.25 }
                 : false
             }
             animate={{
               clipPath: 'circle(155% at 0% 0%)',
               opacity: 1,
-              scale: 1,
             }}
-            transition={{ duration: 0.68, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
             onAnimationComplete={() => setPrevImage(displayImage)}
             className="absolute inset-0 w-full h-full object-contain"
           />

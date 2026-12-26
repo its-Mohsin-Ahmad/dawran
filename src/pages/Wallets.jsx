@@ -90,7 +90,7 @@ export default function Wallets() {
             <img
               src={prevSlide.image}
               alt={prevSlide.name}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover sm:object-contain"
             />
           </picture>
           <div
@@ -103,7 +103,7 @@ export default function Wallets() {
               <img
                 src={currentSlide.image}
                 alt={currentSlide.name}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover sm:object-contain"
               />
             </picture>
           </div>
