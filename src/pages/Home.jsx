@@ -213,7 +213,7 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Link
             to="/collections/royal"
-            className="bg-[#171717] text-[#F7F7F5] rounded-xl p-8 flex items-center justify-between gap-4 group overflow-hidden"
+            className="bg-gradient-to-br from-[#1C232B] via-[#12161B] to-[#080808] text-[#F7F7F5] rounded-xl p-8 flex items-center justify-between gap-4 group overflow-hidden"
           >
             <div>
               <span className="text-[11px] uppercase tracking-[0.18em] text-[#C6A66B] font-semibold">
@@ -235,7 +235,7 @@ export default function Home() {
 
           <Link
             to="/collections/heritage"
-            className="bg-[#080808] text-[#F7F7F5] rounded-xl p-8 flex items-center justify-between gap-4 group overflow-hidden"
+            className="bg-gradient-to-br from-[#241E14] via-[#14110C] to-[#080808] text-[#F7F7F5] rounded-xl p-8 flex items-center justify-between gap-4 group overflow-hidden"
           >
             <div>
               <span className="text-[11px] uppercase tracking-[0.18em] text-[#C6A66B] font-semibold">
@@ -467,7 +467,7 @@ export default function Home() {
             <Link
               key={col.id}
               to={`/collections/${col.slug}`}
-              className="group relative bg-[#171717] text-[#F7F7F5] rounded-xl p-8 flex flex-col justify-between min-h-[320px] overflow-hidden"
+              className="group relative bg-gradient-to-br from-[#222225] via-[#141416] to-[#080808] text-[#F7F7F5] rounded-xl p-8 flex flex-col justify-between min-h-[320px] overflow-hidden"
             >
               <div className="relative z-10">
                 <h3 className="font-heading text-2xl font-bold">{col.name}</h3>
