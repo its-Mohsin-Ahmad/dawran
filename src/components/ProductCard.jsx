@@ -146,7 +146,6 @@ export default function ProductCard({ product, onQuickView }) {
               setPrevImage(displayImage);
               setHasSwitched(true);
               setSelectedColor(color);
-              addToast(`Selected ${color} variant`, 'info');
             }}
           />
           <div className="flex items-center gap-1 text-xs font-semibold text-[#080808]">
