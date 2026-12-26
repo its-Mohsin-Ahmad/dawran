@@ -213,7 +213,10 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Link
             to="/collections/royal"
-            className="bg-gradient-to-br from-[#1C232B] via-[#12161B] to-[#080808] text-[#F7F7F5] rounded-xl p-8 flex items-center justify-between gap-4 group overflow-hidden"
+            className="text-[#F7F7F5] rounded-xl p-8 flex items-center justify-between gap-4 group overflow-hidden shadow-md"
+            style={{
+              background: 'linear-gradient(135deg, #2C3E50 0%, #1B2631 55%, #0D1117 100%)',
+            }}
           >
             <div>
               <span className="text-[11px] uppercase tracking-[0.18em] text-[#C6A66B] font-semibold">
@@ -235,7 +238,10 @@ export default function Home() {
 
           <Link
             to="/collections/heritage"
-            className="bg-gradient-to-br from-[#241E14] via-[#14110C] to-[#080808] text-[#F7F7F5] rounded-xl p-8 flex items-center justify-between gap-4 group overflow-hidden"
+            className="text-[#F7F7F5] rounded-xl p-8 flex items-center justify-between gap-4 group overflow-hidden shadow-md"
+            style={{
+              background: 'linear-gradient(135deg, #4A3B28 0%, #2B2216 55%, #120E09 100%)',
+            }}
           >
             <div>
               <span className="text-[11px] uppercase tracking-[0.18em] text-[#C6A66B] font-semibold">
@@ -467,7 +473,10 @@ export default function Home() {
             <Link
               key={col.id}
               to={`/collections/${col.slug}`}
-              className="group relative bg-gradient-to-br from-[#222225] via-[#141416] to-[#080808] text-[#F7F7F5] rounded-xl p-8 flex flex-col justify-between min-h-[320px] overflow-hidden"
+              className="group relative text-[#F7F7F5] rounded-xl p-8 flex flex-col justify-between min-h-[320px] overflow-hidden shadow-md"
+              style={{
+                background: 'linear-gradient(135deg, #2E3440 0%, #1C2026 55%, #0D0F12 100%)',
+              }}
             >
               <div className="relative z-10">
                 <h3 className="font-heading text-2xl font-bold">{col.name}</h3>

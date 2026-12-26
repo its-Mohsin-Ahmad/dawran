@@ -7,7 +7,12 @@ export default function Shop() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <Breadcrumbs items={[{ label: 'Shop All Watches' }]} />
 
-      <div className="bg-gradient-to-br from-[#1C1F24] via-[#101215] to-[#080808] text-[#F7F7F5] rounded-2xl p-8 sm:p-12 mb-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div
+        className="text-[#F7F7F5] rounded-2xl p-8 sm:p-12 mb-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md"
+        style={{
+          background: 'linear-gradient(135deg, #233342 0%, #16202A 55%, #0B0F14 100%)',
+        }}
+      >
         <div className="max-w-xl">
           <span className="text-xs uppercase tracking-[0.2em] text-[#C6A66B] font-semibold">
             DAWRAN Horology
