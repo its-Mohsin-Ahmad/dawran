@@ -60,6 +60,16 @@ export default function Navbar() {
         onMouseLeave={() => setActiveMega(null)}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
+          {/* Mobile menu button (Left) */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            className={`lg:hidden p-2 -ml-2 ${isLightNav ? 'text-[#080808]' : 'text-[#F7F7F5]'}`}
+            aria-label="Open menu"
+          >
+            <Menu className="w-5 h-5" />
+          </button>
+
           {/* Logo */}
           <Link to="/" className="shrink-0">
             <DawranLogo dark={!isLightNav} />
@@ -150,12 +160,12 @@ export default function Navbar() {
               )}
             </button>
 
-            {/* Animated 3-Line Hamburger */}
+            {/* Animated 3-Line Hamburger (Desktop only) */}
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Menu"
-              className="p-1.5 flex flex-col justify-center items-center gap-[4px] w-8 h-8 cursor-pointer group"
+              className="hidden lg:flex p-1.5 flex-col justify-center items-center gap-[4px] w-8 h-8 cursor-pointer group"
             >
               <span
                 className={`block w-5 h-[1.8px] group-hover:bg-[#C6A66B] transition-all duration-300 ${
