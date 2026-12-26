@@ -78,6 +78,10 @@ export default function Navbar() {
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-7">
             <NavLink to="/" className={navLinkClass}>
+              Home
+            </NavLink>
+
+            <NavLink to="/shop" className={navLinkClass}>
               Watches
             </NavLink>
 
@@ -355,6 +359,9 @@ export default function Navbar() {
 
               <nav className="mt-6 flex flex-col space-y-4 text-base font-heading font-semibold">
                 <Link to="/" onClick={() => setMobileOpen(false)}>
+                  Home
+                </Link>
+                <Link to="/shop" onClick={() => setMobileOpen(false)}>
                   Watches
                 </Link>
                 <Link to="/wallets" onClick={() => setMobileOpen(false)}>
