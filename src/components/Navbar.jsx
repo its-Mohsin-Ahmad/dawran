@@ -78,29 +78,8 @@ export default function Navbar() {
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-7">
             <NavLink to="/" className={navLinkClass}>
-              Home
+              Watches
             </NavLink>
-
-            <div
-              className="relative"
-              onMouseEnter={() => setActiveMega('shop')}
-            >
-              <NavLink
-                to="/shop"
-                className={({ isActive }) =>
-                  `inline-flex items-center gap-1 text-xs lg:text-[13px] font-medium tracking-[0.04em] transition-colors py-2 ${
-                    isActive
-                      ? 'text-[#C6A66B]'
-                      : isLightNav
-                      ? 'text-[#080808] hover:text-[#C6A66B]'
-                      : 'text-[#F7F7F5] hover:text-[#C6A66B]'
-                  }`
-                }
-              >
-                <span>Watches</span>
-                <ChevronDown className="w-3.5 h-3.5" />
-              </NavLink>
-            </div>
 
             <NavLink to="/wallets" className={navLinkClass}>
               Wallets
@@ -376,9 +355,6 @@ export default function Navbar() {
 
               <nav className="mt-6 flex flex-col space-y-4 text-base font-heading font-semibold">
                 <Link to="/" onClick={() => setMobileOpen(false)}>
-                  Home
-                </Link>
-                <Link to="/shop" onClick={() => setMobileOpen(false)}>
                   Watches
                 </Link>
                 <Link to="/wallets" onClick={() => setMobileOpen(false)}>
