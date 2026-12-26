@@ -7,24 +7,28 @@ const HOME_SLIDES = [
     id: 'home-1',
     name: 'DAWRAN — Happy New Year 2027',
     image: '/images/hero/home-hero-1.jpg',
+    mobileImage: '/images/hero/home-mobile-1.jpg',
     bgColor: '#0B3B24',
   },
   {
     id: 'home-2',
     name: 'DAWRAN WATCHES',
     image: '/images/hero/home-hero-2.jpg',
+    mobileImage: '/images/hero/home-mobile-2.jpg',
     bgColor: '#3A3D40',
   },
   {
     id: 'home-3',
     name: 'DAWRAN BAGS',
     image: '/images/hero/home-hero-3.jpg',
+    mobileImage: '/images/hero/home-mobile-3.jpg',
     bgColor: '#EAD8C0',
   },
   {
     id: 'home-4',
     name: 'DAWRAN WALLETS',
     image: '/images/hero/home-hero-4.jpg',
+    mobileImage: '/images/hero/home-mobile-4.jpg',
     bgColor: '#2B1B54',
   },
 ];
@@ -80,21 +84,27 @@ export default function HeroSlider() {
         className="relative w-full min-h-[74vh] lg:h-[74vh] rounded-2xl overflow-hidden flex items-center shadow-sm"
         style={{ backgroundColor: prevSlide.bgColor }}
       >
-        <img
-          src={prevSlide.image}
-          alt={prevSlide.name}
-          className="absolute inset-0 w-full h-full object-cover sm:object-fill"
-        />
+        <picture className="absolute inset-0 w-full h-full">
+          <source media="(max-width: 639px)" srcSet={prevSlide.mobileImage} />
+          <img
+            src={prevSlide.image}
+            alt={prevSlide.name}
+            className="w-full h-full object-cover sm:object-fill"
+          />
+        </picture>
         <div
           ref={liquidLayerRef}
           className="absolute inset-0 z-10"
           style={{ backgroundColor: currentSlide.bgColor }}
         >
-          <img
-            src={currentSlide.image}
-            alt={currentSlide.name}
-            className="w-full h-full object-cover sm:object-fill"
-          />
+          <picture className="w-full h-full block">
+            <source media="(max-width: 639px)" srcSet={currentSlide.mobileImage} />
+            <img
+              src={currentSlide.image}
+              alt={currentSlide.name}
+              className="w-full h-full object-cover sm:object-fill"
+            />
+          </picture>
         </div>
 
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3">

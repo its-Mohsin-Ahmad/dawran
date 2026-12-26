@@ -36,7 +36,9 @@ export default function Navbar() {
     };
   }, []);
 
-  const isLightNav = !scrolled && heroBg === '#EAE5DC';
+  const isLightNav =
+    !scrolled &&
+    (heroBg === '#EAE5DC' || heroBg === '#EAD8C0' || heroBg === '#E8ECEB' || heroBg === '#D6E4EA');
 
   const navLinkClass = ({ isActive }) =>
     `text-xs lg:text-[13px] font-medium tracking-[0.04em] transition-colors py-2 ${
