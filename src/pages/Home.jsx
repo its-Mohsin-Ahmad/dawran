@@ -86,7 +86,7 @@ export default function Home() {
 
           <Link
             to="/shop"
-            className="block w-[90vh] max-w-full mx-auto transition-transform duration-300 hover:scale-[1.01]"
+            className="block w-[90vw] max-w-6xl mx-auto transition-transform duration-300 hover:scale-[1.01]"
           >
             <img
               src="/images/home/best-offers-banner.png"
