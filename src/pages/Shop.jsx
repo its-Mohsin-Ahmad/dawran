@@ -106,60 +106,73 @@ export default function Shop() {
         </div>
       </section>
 
-      {/* Top 2-Column Promotional Banners */}
+      {/* Top 4-Column Category Cards */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-gradient-to-br from-[#F7F7F5] via-[#EFECE6] to-[#E3DFD6] rounded-xl p-8 flex items-center justify-between gap-4 overflow-hidden group">
-            <div className="space-y-2.5 max-w-xs">
-              <span className="text-[11px] uppercase tracking-[0.18em] text-[#C6A66B] font-bold">
-                Best Deal
-              </span>
-              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#080808]">
-                TIME IS YOUR SIGNATURE
-              </h2>
-              <p className="text-sm text-[#555555]">
-                Up to 17% off on our F.R.M Yachting Emerald Diamond edition.
-              </p>
-              <Link
-                to="/product/dawran-french-muller"
-                className="inline-flex items-center gap-2 bg-[#080808] text-[#F7F7F5] text-xs uppercase tracking-[0.14em] font-semibold px-5 py-2.5 rounded mt-2 hover:bg-[#171717] transition-colors"
-              >
-                <span>Shop Now</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {[
+            {
+              tag: 'For Him',
+              title: "MEN'S WATCHES",
+              desc: 'Bold silhouettes in steel, ceramic & titanium.',
+              to: '/collections/men',
+              image: '/images/watches/promo-bugatti-blue.jpg',
+              bg: 'linear-gradient(135deg, #F7F7F5 0%, #E9EEF5 55%, #DCE4F0 100%)',
+            },
+            {
+              tag: 'For Her',
+              title: 'LADIES WATCHES',
+              desc: 'Slender champagne gold & diamond-set dials.',
+              to: '/collections/women',
+              image: '/images/watches/rolex-diamond-3.png',
+              bg: 'linear-gradient(135deg, #FAF8F5 0%, #F2EAE1 55%, #E8DDD0 100%)',
+            },
+            {
+              tag: 'Matched Pairs',
+              title: 'COUPLE WATCHES',
+              desc: 'Timeless his-and-hers luxury pairings.',
+              to: '/product/dawran-rolex-couple-set',
+              image: '/images/watches/rolex-couple-1.png',
+              bg: 'linear-gradient(135deg, #F7F7F5 0%, #EFECE6 55%, #E3DFD6 100%)',
+            },
+            {
+              tag: 'Signature Grade',
+              title: 'MASTER QUALITY',
+              desc: 'Precision-engineered skeleton & diver calibres.',
+              to: '/collections/royal',
+              image: '/images/watches/promo-frm-green.jpg',
+              bg: 'linear-gradient(135deg, #F5F7F5 0%, #E6EFE9 55%, #D5E4DA 100%)',
+            },
+          ].map((card) => (
+            <div
+              key={card.title}
+              className="rounded-xl p-6 flex items-center justify-between gap-3 overflow-hidden group shadow-xs hover:shadow-md transition-shadow"
+              style={{ background: card.bg }}
+            >
+              <div className="space-y-2 min-w-0">
+                <span className="text-[10px] uppercase tracking-[0.18em] text-[#C6A66B] font-bold block">
+                  {card.tag}
+                </span>
+                <h2 className="font-heading text-lg font-extrabold text-[#080808] leading-tight">
+                  {card.title}
+                </h2>
+                <p className="text-xs text-[#555555] line-clamp-2">
+                  {card.desc}
+                </p>
+                <Link
+                  to={card.to}
+                  className="inline-flex items-center gap-1.5 bg-[#080808] text-[#F7F7F5] text-[10px] uppercase tracking-[0.14em] font-semibold px-4 py-2 rounded mt-1 hover:bg-[#171717] transition-colors"
+                >
+                  <span>Explore</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
+              </div>
+              <img
+                src={card.image}
+                alt={card.title}
+                className="w-24 h-24 sm:w-28 sm:h-28 object-contain shrink-0 mix-blend-multiply group-hover:scale-105 transition-transform duration-500"
+              />
             </div>
-            <img
-              src="/images/watches/promo-frm-green.jpg"
-              alt="F.R.M Yachting Emerald"
-              className="w-32 sm:w-44 h-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-500"
-            />
-          </div>
-
-          <div className="bg-gradient-to-br from-[#F7F7F5] via-[#E9EEF5] to-[#DCE4F0] rounded-xl p-8 flex items-center justify-between gap-4 overflow-hidden group">
-            <div className="space-y-2.5 max-w-xs">
-              <span className="text-[11px] uppercase tracking-[0.18em] text-[#C6A66B] font-bold">
-                New Arrival
-              </span>
-              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#080808]">
-                DISCOVER TIMELESS ELEGANCE
-              </h2>
-              <p className="text-sm text-[#555555]">
-                Explore the new Bugatti Rose Gold &amp; Cobalt Skeleton.
-              </p>
-              <Link
-                to="/product/dawran-bugatti"
-                className="inline-flex items-center gap-2 bg-[#080808] text-[#F7F7F5] text-xs uppercase tracking-[0.14em] font-semibold px-5 py-2.5 rounded mt-2 hover:bg-[#171717] transition-colors"
-              >
-                <span>Explore</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-            <img
-              src="/images/watches/promo-bugatti-blue.jpg"
-              alt="DAWRAN Bugatti Rose Gold"
-              className="w-32 sm:w-44 h-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-500"
-            />
-          </div>
+          ))}
         </div>
       </section>
 
