@@ -36,7 +36,7 @@ export default function Home() {
       {/* Below Hero: Category Circles + BEST OFFERS Ribbon Banner */}
       <section className="bg-white py-8 border-b border-[#EEEEEC]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-8">
+          <div className="flex flex-wrap justify-center items-center gap-5 sm:gap-8 mb-8">
             {[
               {
                 label: 'Watches',
@@ -56,46 +56,26 @@ export default function Home() {
                 image: '/images/home/card-bag.png',
                 bg: 'linear-gradient(135deg, #D9C6B0 0%, #8C7358 100%)',
               },
-              {
-                label: 'Best Offers',
-                to: '/shop',
-                isBadge: true,
-              },
             ].map((cat, idx) => (
               <Link
                 key={cat.label}
                 to={cat.to}
-                className="group flex flex-col items-center text-center gap-2.5"
+                className="group flex flex-col items-center text-center gap-2"
               >
                 <div className="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
-                  {cat.isBadge ? (
-                    <div
-                      className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-[#0E4A34] via-[#0B3B24] to-[#062114] border-2 border-[#C6A66B] flex flex-col items-center justify-center text-center shadow-md animate-watch-pulse"
-                      style={{ animationDelay: `${idx * 0.25}s` }}
-                    >
-                      <span className="font-heading text-xs sm:text-sm font-extrabold text-[#FACC15] leading-tight tracking-wide">
-                        BEST
-                        <br />
-                        OFFERS
-                      </span>
-                    </div>
-                  ) : (
-                    <>
-                      <div
-                        className="w-16 h-16 sm:w-20 sm:h-20 rounded-full animate-circle-shrink transition-transform duration-300 shadow-inner"
-                        style={{
-                          background: cat.bg,
-                          animationDelay: `${idx * 0.25}s`,
-                        }}
-                      />
-                      <img
-                        src={cat.image}
-                        alt={cat.label}
-                        className="absolute w-20 h-20 sm:w-24 sm:h-24 object-contain animate-watch-pulse drop-shadow-md"
-                        style={{ animationDelay: `${idx * 0.25}s` }}
-                      />
-                    </>
-                  )}
+                  <div
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full animate-circle-shrink transition-transform duration-300 shadow-inner"
+                    style={{
+                      background: cat.bg,
+                      animationDelay: `${idx * 0.25}s`,
+                    }}
+                  />
+                  <img
+                    src={cat.image}
+                    alt={cat.label}
+                    className="absolute w-20 h-20 sm:w-24 sm:h-24 object-contain animate-watch-pulse drop-shadow-md"
+                    style={{ animationDelay: `${idx * 0.25}s` }}
+                  />
                 </div>
                 <span className="text-xs sm:text-sm font-semibold text-[#080808] group-hover:text-[#C6A66B] transition-colors">
                   {cat.label}
@@ -106,7 +86,7 @@ export default function Home() {
 
           <Link
             to="/shop"
-            className="block transition-transform duration-300 hover:scale-[1.01]"
+            className="block w-[90vh] max-w-full mx-auto transition-transform duration-300 hover:scale-[1.01]"
           >
             <img
               src="/images/home/best-offers-banner.png"
