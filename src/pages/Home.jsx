@@ -84,17 +84,18 @@ export default function Home() {
             ))}
           </div>
 
-          <Link
-            to="/shop"
-            className="block w-[90vw] max-w-6xl mx-auto transition-transform duration-300 hover:scale-[1.01]"
-          >
-            <img
-              src="/images/home/best-offers-banner.png"
-              alt="DAWRAN Best Offers — Shop Now"
-              className="w-full h-auto object-contain"
-            />
-          </Link>
         </div>
+
+        <Link
+          to="/shop"
+          className="block w-[98vw] mx-auto transition-transform duration-300 hover:scale-[1.01]"
+        >
+          <img
+            src="/images/home/best-offers-banner.png"
+            alt="DAWRAN Best Offers — Shop Now"
+            className="w-full h-auto object-contain"
+          />
+        </Link>
       </section>
 
       {/* Below Hero: 3 Left Rectangular Cards + Right Signature Poster */}
