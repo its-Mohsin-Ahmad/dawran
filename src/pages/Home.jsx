@@ -21,7 +21,7 @@ const SHOWCASE_CARDS = [
   {
     title: 'DAWRAN Bags',
     subtitle: 'Refined everyday luxury carry',
-    to: '/collections',
+    to: '/ladies-bags',
     image: '/images/home/card-bag.png',
     gradient: 'linear-gradient(135deg, #D9C6B0 0%, #B89F84 60%, #8C7358 100%)',
     lightText: false,
@@ -52,7 +52,7 @@ export default function Home() {
               },
               {
                 label: 'Bags',
-                to: '/collections',
+                to: '/ladies-bags',
                 image: '/images/home/card-bag.png',
                 bg: 'linear-gradient(135deg, #D9C6B0 0%, #8C7358 100%)',
               },
