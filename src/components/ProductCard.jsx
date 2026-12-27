@@ -107,11 +107,11 @@ export default function ProductCard({ product, onQuickView }) {
             loading="lazy"
             initial={
               hasSwitched
-                ? { clipPath: 'circle(0% at 0% 0%)', opacity: 0.25 }
+                ? { clipPath: 'circle(0% at 0% 50%)', opacity: 0.25 }
                 : false
             }
             animate={{
-              clipPath: 'circle(155% at 0% 0%)',
+              clipPath: 'circle(155% at 0% 50%)',
               opacity: 1,
             }}
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
