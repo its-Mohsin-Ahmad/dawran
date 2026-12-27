@@ -188,7 +188,7 @@ export default function Shop() {
       </section>
 
       {/* Ben 10 x DAWRAN Official Partnership Banner */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <section className="w-[98vw] mx-auto pb-12">
         <Link
           to="/shop"
           className="block transition-transform duration-300 hover:scale-[1.01]"
@@ -196,7 +196,7 @@ export default function Shop() {
           <img
             src="/images/ben10-dawran-banner.png"
             alt="Ben 10 x DAWRAN Official Partnership - Live Now"
-            className="w-full h-auto sm:h-[38vh] object-contain"
+            className="w-full h-auto object-contain"
           />
         </Link>
       </section>
