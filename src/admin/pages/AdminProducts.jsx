@@ -314,7 +314,7 @@ export default function AdminProducts() {
                       <td className="py-3 px-3">
                         <div className="flex items-center gap-3">
                           <img
-                            src={p.image || '/assets/logo.png'}
+                            src={p.image || p.images?.[0] || p.colors?.[0]?.image || '/assets/logo.png'}
                             alt={p.name}
                             className="w-11 h-11 rounded-xl object-contain bg-[#F4F7F5] border border-[#E8EEEA] p-1 shrink-0"
                           />

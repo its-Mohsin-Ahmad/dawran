@@ -106,7 +106,7 @@ export default function AdminInventory() {
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-3">
                         <img
-                          src={p.image || '/assets/logo.png'}
+                          src={p.image || p.images?.[0] || p.colors?.[0]?.image || '/assets/logo.png'}
                           alt={p.name}
                           className="w-9 h-9 rounded-lg object-contain bg-[#F4F7F5] p-1"
                         />
