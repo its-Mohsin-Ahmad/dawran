@@ -1,0 +1,301 @@
+import React, { useState } from 'react';
+import { NavLink, Outlet, useNavigate, Link } from 'react-router-dom';
+import {
+  LayoutDashboard,
+  ShoppingBag,
+  Layers,
+  ClipboardList,
+  Users,
+  MessageSquare,
+  Boxes,
+  Tag,
+  Star,
+  BarChart3,
+  Globe,
+  Bell,
+  Settings,
+  Shield,
+  Search,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  LogOut,
+  Menu,
+  X,
+  DollarSign,
+} from 'lucide-react';
+import { useAdmin } from '../context/AdminContext';
+
+const NAV_ITEMS = [
+  { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true, roles: ['Super Admin', 'Product Manager', 'Order Manager', 'Support Manager'] },
+  { to: '/admin/products', label: 'Products', icon: ShoppingBag, roles: ['Super Admin', 'Product Manager'] },
+  { to: '/admin/categories', label: 'Categories', icon: Layers, roles: ['Super Admin', 'Product Manager'] },
+  { to: '/admin/pricing', label: 'Price Manager', icon: DollarSign, roles: ['Super Admin', 'Product Manager'] },
+  { to: '/admin/orders', label: 'Orders', icon: ClipboardList, badgeKey: 'orders', roles: ['Super Admin', 'Order Manager'] },
+  { to: '/admin/customers', label: 'Customers', icon: Users, roles: ['Super Admin', 'Order Manager', 'Support Manager'] },
+  { to: '/admin/messages', label: 'Messages', icon: MessageSquare, badgeKey: 'messages', roles: ['Super Admin', 'Order Manager', 'Support Manager'] },
+  { to: '/admin/inventory', label: 'Inventory', icon: Boxes, roles: ['Super Admin', 'Product Manager'] },
+  { to: '/admin/coupons', label: 'Coupons', icon: Tag, roles: ['Super Admin', 'Product Manager'] },
+  { to: '/admin/reviews', label: 'Reviews', icon: Star, roles: ['Super Admin', 'Support Manager'] },
+  { to: '/admin/analytics', label: 'Analytics', icon: BarChart3, roles: ['Super Admin'] },
+  { to: '/admin/cms', label: 'Website Content', icon: Globe, roles: ['Super Admin'] },
+  { to: '/admin/notifications', label: 'Notifications', icon: Bell, badgeKey: 'notifications', roles: ['Super Admin', 'Product Manager', 'Order Manager', 'Support Manager'] },
+  { to: '/admin/settings', label: 'Settings', icon: Settings, roles: ['Super Admin'] },
+  { to: '/admin/roles', label: 'Admin Roles', icon: Shield, roles: ['Super Admin'] },
+];
+
+export default function AdminLayout() {
+  const {
+    adminUser,
+    logoutAdmin,
+    orders,
+    unreadMessagesCount,
+    unreadNotificationsCount,
+  } = useAdmin();
+  const navigate = useNavigate();
+
+  const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [globalSearch, setGlobalSearch] = useState('');
+
+  if (!adminUser) {
+    return null;
+  }
+
+  const pendingOrdersCount = orders.filter((o) => o.status === 'Pending').length;
+
+  const getBadge = (key) => {
+    if (key === 'orders' && pendingOrdersCount > 0) return pendingOrdersCount;
+    if (key === 'messages' && unreadMessagesCount > 0) return unreadMessagesCount;
+    if (key === 'notifications' && unreadNotificationsCount > 0) return unreadNotificationsCount;
+    return null;
+  };
+
+  const allowedNav = NAV_ITEMS.filter((item) => item.roles.includes(adminUser.role));
+
+  const handleLogout = () => {
+    logoutAdmin();
+    navigate('/admin/login');
+  };
+
+  const sidebarContent = (
+    <div className="flex flex-col h-full bg-[#103F35] text-white select-none">
+      {/* Brand Header */}
+      <div className="px-5 py-6 flex items-center justify-between border-b border-white/10">
+        {!collapsed && (
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-[#0B302A] border border-[#D6A642]/40 flex items-center justify-center shrink-0">
+              <span className="font-heading text-lg font-extrabold text-[#D6A642]">D</span>
+            </div>
+            <div>
+              <div className="font-heading text-base font-bold tracking-[0.18em] leading-none">
+                DAWRAN
+              </div>
+              <div className="text-[9px] uppercase tracking-[0.2em] text-[#D6A642] mt-1">
+                Luxury Lifestyle
+              </div>
+            </div>
+          </div>
+        )}
+        <button
+          type="button"
+          onClick={() => setCollapsed((c) => !c)}
+          className="hidden lg:flex w-7 h-7 rounded-lg bg-[#0B302A] text-white/75 hover:text-white items-center justify-center cursor-pointer"
+          aria-label="Toggle sidebar"
+        >
+          {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+        </button>
+      </div>
+
+      {/* Navigation */}
+      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1 no-scrollbar">
+        {allowedNav.map((item) => {
+          const Icon = item.icon;
+          const badge = getBadge(item.badgeKey);
+          return (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              onClick={() => setMobileOpen(false)}
+              title={collapsed ? item.label : undefined}
+              className={({ isActive }) =>
+                `flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
+                  isActive
+                    ? 'bg-gradient-to-r from-[#E6C27A] to-[#D6A642] text-[#172522] shadow-md font-semibold'
+                    : 'text-white/80 hover:bg-[#0B302A] hover:text-white'
+                }`
+              }
+            >
+              <span className="flex items-center gap-3 min-w-0">
+                <Icon className="w-4 h-4 shrink-0" />
+                {!collapsed && <span className="truncate">{item.label}</span>}
+              </span>
+              {!collapsed && badge && (
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#D6A642] text-[#172522]">
+                  {badge}
+                </span>
+              )}
+            </NavLink>
+          );
+        })}
+      </nav>
+
+      {/* Bottom Branding Card */}
+      {!collapsed && (
+        <div className="p-3">
+          <div className="bg-[#0B302A] border border-white/10 rounded-2xl p-4 text-center space-y-2">
+            <img
+              src="/images/watches/maturi-1.png"
+              alt="DAWRAN Watch"
+              className="w-16 h-16 object-contain mx-auto drop-shadow-lg"
+            />
+            <div className="font-heading text-xs font-bold tracking-[0.16em] text-[#D6A642]">
+              DAWRAN
+            </div>
+            <div className="text-[11px] text-white/70">Premium Admin Panel</div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-[#F4F7F5] text-[#172522] flex">
+      {/* Desktop Fixed Sidebar */}
+      <aside
+        className={`hidden lg:block shrink-0 transition-all duration-300 sticky top-0 h-screen ${
+          collapsed ? 'w-20' : 'w-64'
+        }`}
+      >
+        {sidebarContent}
+      </aside>
+
+      {/* Mobile Drawer Sidebar */}
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/50 lg:hidden"
+          onClick={() => setMobileOpen(false)}
+        >
+          <div
+            className="w-64 h-full"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex justify-end bg-[#103F35] p-2">
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                className="p-1.5 text-white"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            {sidebarContent}
+          </div>
+        </div>
+      )}
+
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col min-w-0">
+        {/* Top Navigation */}
+        <header className="sticky top-0 z-30 bg-[#F4F7F5]/90 backdrop-blur-md border-b border-[#E8EEEA] px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 flex-1">
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              className="lg:hidden p-2 rounded-lg bg-white border border-[#E8EEEA]"
+              aria-label="Open menu"
+            >
+              <Menu className="w-5 h-5 text-[#172522]" />
+            </button>
+
+            <div className="relative max-w-md w-full hidden sm:block">
+              <Search className="w-4 h-4 text-[#718078] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={globalSearch}
+                onChange={(e) => setGlobalSearch(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && globalSearch.trim()) {
+                    navigate(`/admin/products?q=${encodeURIComponent(globalSearch.trim())}`);
+                  }
+                }}
+                placeholder="Search anything..."
+                className="w-full bg-white border border-[#E8EEEA] rounded-full pl-10 pr-4 py-2 text-sm text-[#172522] placeholder:text-[#718078] outline-none focus:border-[#103F35]"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3 sm:gap-4 relative">
+            <Link
+              to="/"
+              className="hidden md:inline-flex text-xs font-semibold text-[#103F35] bg-white border border-[#E8EEEA] px-3.5 py-2 rounded-full hover:bg-[#103F35] hover:text-white transition-colors"
+            >
+              View Storefront
+            </Link>
+
+            <Link
+              to="/admin/notifications"
+              className="relative w-10 h-10 rounded-full bg-white border border-[#E8EEEA] flex items-center justify-center hover:border-[#103F35] transition-colors"
+              aria-label="Notifications"
+            >
+              <Bell className="w-4 h-4 text-[#172522]" />
+              {unreadNotificationsCount > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center">
+                  {unreadNotificationsCount}
+                </span>
+              )}
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setProfileOpen((p) => !p)}
+              className="flex items-center gap-2.5 bg-white border border-[#E8EEEA] rounded-full pl-1.5 pr-3 py-1 hover:border-[#103F35] transition-colors cursor-pointer"
+            >
+              <img
+                src={adminUser.avatar}
+                alt={adminUser.name}
+                className="w-8 h-8 rounded-full object-cover"
+              />
+              <div className="hidden sm:block text-left">
+                <div className="text-xs font-bold text-[#172522] leading-none">
+                  {adminUser.name}
+                </div>
+                <div className="text-[10px] text-[#718078] mt-0.5">
+                  {adminUser.role}
+                </div>
+              </div>
+              <ChevronDown className="w-3.5 h-3.5 text-[#718078]" />
+            </button>
+
+            {profileOpen && (
+              <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-xl shadow-xl border border-[#E8EEEA] py-1.5 z-50">
+                <Link
+                  to="/admin/settings"
+                  onClick={() => setProfileOpen(false)}
+                  className="block px-4 py-2 text-xs font-medium text-[#172522] hover:bg-[#F4F7F5]"
+                >
+                  Profile &amp; Settings
+                </Link>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="w-full text-left px-4 py-2 text-xs font-medium text-red-600 hover:bg-red-50 flex items-center gap-2 cursor-pointer"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>Logout</span>
+                </button>
+              </div>
+            )}
+          </div>
+        </header>
+
+        {/* Page Body */}
+        <main className="flex-1 p-4 sm:p-8">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}
