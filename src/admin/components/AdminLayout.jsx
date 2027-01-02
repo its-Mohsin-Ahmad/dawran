@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { NavLink, Outlet, useNavigate, Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   LayoutDashboard,
   ShoppingBag,
@@ -118,16 +119,23 @@ export default function AdminLayout() {
               onClick={() => setMobileOpen(false)}
               title={collapsed ? item.label : undefined}
               className={({ isActive }) =>
-                `flex items-center justify-between pl-4 pr-3 py-2.5 text-xs font-semibold transition-all duration-200 outline-none focus:outline-none ${
+                `relative flex items-center justify-between pl-4 pr-3 py-2.5 text-xs font-semibold transition-colors duration-200 outline-none focus:outline-none ${
                   isActive
-                    ? 'sidebar-active-pill'
+                    ? 'text-[#172522]'
                     : 'text-white/80 hover:bg-white/10 hover:text-white rounded-l-full'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
-                  <span className="flex items-center gap-3 min-w-0">
+                  {isActive && (
+                    <motion.div
+                      layoutId="admin-sidebar-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="sidebar-active-pill absolute inset-0"
+                    />
+                  )}
+                  <span className="relative z-10 flex items-center gap-3 min-w-0">
                     <Icon
                       className={`w-4 h-4 shrink-0 ${
                         isActive ? 'text-[#D6A642]' : 'text-[#D6A642]/80'
@@ -136,7 +144,7 @@ export default function AdminLayout() {
                     {!collapsed && <span className="truncate tracking-wide">{item.label}</span>}
                   </span>
                   {!collapsed && badge && (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#D6A642] text-[#172522]">
+                    <span className="relative z-10 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#D6A642] text-[#172522]">
                       {badge}
                     </span>
                   )}
