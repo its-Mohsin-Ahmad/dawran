@@ -12,6 +12,7 @@ import {
   Banknote,
 } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
+import OrderDeliveryAnimation from '../components/OrderDeliveryAnimation';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import { formatPKR } from '../utils/format';
@@ -94,31 +95,11 @@ export default function Checkout() {
 
   if (orderPlaced) {
     return (
-      <div className="min-h-[75vh] bg-[#F7F6F0] flex items-center justify-center px-4 py-16">
-        <div className="max-w-xl w-full bg-white border border-[#E8EEEA] rounded-3xl p-10 text-center shadow-[0_20px_60px_rgba(16,63,53,0.08)] space-y-4">
-          <div className="w-16 h-16 rounded-2xl bg-[#103F35] text-[#D6A642] flex items-center justify-center mx-auto shadow-md">
-            <CheckCircle2 className="w-8 h-8" />
-          </div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#D6A642]">
-            DAWRAN — LUXURY LIFESTYLE
-          </p>
-          <h1 className="font-heading text-3xl font-extrabold text-[#172522]">
-            Thank You, {orderPlaced.name}
-          </h1>
-          <p className="text-sm text-[#718078] leading-relaxed">
-            Your order <strong className="text-[#103F35]">{orderPlaced.orderNumber}</strong> has been
-            placed via <strong>{orderPlaced.payment}</strong>.
-          </p>
-          <div className="pt-4">
-            <Link
-              to="/shop"
-              className="inline-block bg-[#103F35] hover:bg-[#0B302A] text-white px-8 py-3 rounded-xl text-sm font-semibold transition"
-            >
-              Continue Shopping
-            </Link>
-          </div>
-        </div>
-      </div>
+      <OrderDeliveryAnimation
+        name={orderPlaced.name}
+        orderNumber={orderPlaced.orderNumber}
+        payment={orderPlaced.payment}
+      />
     );
   }
 
