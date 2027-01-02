@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { NavLink, Outlet, useNavigate, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -66,6 +66,16 @@ const ADMIN_PAGE_GRADIENTS = {
 export default function AdminLayout() {
   const { pathname } = useLocation();
   const activeTheme = ADMIN_PAGE_GRADIENTS[pathname] || ADMIN_PAGE_GRADIENTS['/admin'];
+  const navRef = useRef(null);
+  const [pillPos, setPillPos] = useState({ top: 16, height: 36 });
+
+  useEffect(() => {
+    if (!navRef.current) return;
+    const activeLink = navRef.current.querySelector('[data-active="true"]');
+    if (activeLink) {
+      setPillPos({ top: activeLink.offsetTop, height: activeLink.offsetHeight });
+    }
+  }, [pathname]);
   const {
     adminUser,
     logoutAdmin,
@@ -127,7 +137,15 @@ export default function AdminLayout() {
       </div>
 
       {/* Curved-Pill Navigation */}
-      <nav className="flex-1 overflow-y-auto pl-3 py-4 space-y-1 no-scrollbar">
+      <nav ref={navRef} className="relative flex-1 overflow-y-auto pl-3 py-4 space-y-1 no-scrollbar">
+        <div
+          style={{
+            top: pillPos.top,
+            height: pillPos.height,
+            transition: 'top 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.38s ease',
+          }}
+          className="sidebar-active-pill absolute left-3 right-0 pointer-events-none"
+        />
         {allowedNav.map((item) => {
           const Icon = item.icon;
           const badge = getBadge(item.badgeKey);
@@ -139,16 +157,16 @@ export default function AdminLayout() {
               onClick={() => setMobileOpen(false)}
               title={collapsed ? item.label : undefined}
               className={({ isActive }) =>
-                `flex items-center justify-between pl-4 pr-3 py-2.5 text-xs font-semibold transition-all duration-200 outline-none focus:outline-none ${
+                `relative z-10 flex items-center justify-between pl-4 pr-3 py-2.5 text-xs font-semibold transition-colors duration-200 outline-none focus:outline-none ${
                   isActive
-                    ? 'sidebar-active-pill'
+                    ? 'text-[#172522]'
                     : 'text-white/80 hover:bg-white/10 hover:text-white rounded-l-full'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
-                  <span className="flex items-center gap-3 min-w-0">
+                  <span data-active={isActive ? 'true' : 'false'} className="flex items-center gap-3 min-w-0">
                     <Icon
                       className={`w-4 h-4 shrink-0 ${
                         isActive ? 'text-[#D6A642]' : 'text-[#D6A642]/80'

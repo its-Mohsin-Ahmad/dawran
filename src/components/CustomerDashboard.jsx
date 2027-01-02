@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -82,6 +82,16 @@ export default function CustomerDashboard({ user, onUpdateUser, onLogout }) {
   const [activeTab, setActiveTab] = useState('overview');
   const [collapsed, setCollapsed] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
+  const navRef = useRef(null);
+  const [pillPos, setPillPos] = useState({ top: 16, height: 36 });
+
+  useEffect(() => {
+    if (!navRef.current) return;
+    const activeBtn = navRef.current.querySelector('[data-active="true"]');
+    if (activeBtn) {
+      setPillPos({ top: activeBtn.offsetTop, height: activeBtn.offsetHeight });
+    }
+  }, [activeTab, collapsed]);
 
   // Orders state
   const [orderFilter, setOrderFilter] = useState('All');
@@ -291,21 +301,30 @@ export default function CustomerDashboard({ user, onUpdateUser, onLogout }) {
           </div>
 
           {/* Curved-Pill Navigation */}
-          <nav className="py-4 pl-3 space-y-1 overflow-y-auto flex-1 no-scrollbar">
+          <nav ref={navRef} className="relative py-4 pl-3 space-y-1 overflow-y-auto flex-1 no-scrollbar">
+            <div
+              style={{
+                top: pillPos.top,
+                height: pillPos.height,
+                transition: 'top 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.38s ease',
+              }}
+              className="sidebar-active-pill absolute left-3 right-0 pointer-events-none"
+            />
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = activeTab === item.id;
               return (
                 <button
                   key={item.id}
+                  data-active={active}
                   onClick={() => {
                     setActiveTab(item.id);
                     setMobileMenu(false);
                   }}
                   title={collapsed ? item.label : undefined}
-                  className={`w-full flex items-center gap-3 px-4 py-2.5 text-xs font-semibold transition-all outline-none focus:outline-none ${
+                  className={`relative z-10 w-full flex items-center gap-3 px-4 py-2.5 text-xs font-semibold transition-colors outline-none focus:outline-none ${
                     active
-                      ? 'sidebar-active-pill'
+                      ? 'text-[#172522]'
                       : 'text-white/80 hover:bg-white/10 hover:text-white rounded-l-full'
                   }`}
                 >
