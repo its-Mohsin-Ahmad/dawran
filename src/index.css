@@ -89,7 +89,7 @@
 /* Smooth outward-curved active sidebar pill */
 .sidebar-active-pill {
   position: relative;
-  background-color: #F4F7F5;
+  background-color: var(--pill-bg, #F4F7F5);
   color: #172522;
   border-top-left-radius: 9999px;
   border-bottom-left-radius: 9999px;
@@ -109,11 +109,11 @@
 .sidebar-active-pill::before {
   top: -20px;
   border-bottom-right-radius: 20px;
-  box-shadow: 6px 6px 0 6px #F4F7F5;
+  box-shadow: 6px 6px 0 6px var(--pill-bg, #F4F7F5);
 }
 
 .sidebar-active-pill::after {
   bottom: -20px;
   border-top-right-radius: 20px;
-  box-shadow: 6px -6px 0 6px #F4F7F5;
+  box-shadow: 6px -6px 0 6px var(--pill-bg, #F4F7F5);
 }

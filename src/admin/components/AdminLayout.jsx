@@ -46,25 +46,26 @@ const NAV_ITEMS = [
 ];
 
 const ADMIN_PAGE_GRADIENTS = {
-  '/admin': 'from-[#F4F7F5] via-[#EEF5F1] to-[#F7F6F0]',
-  '/admin/products': 'from-[#F5F6FA] via-[#EEF1F8] to-[#F7F6F0]',
-  '/admin/categories': 'from-[#F2F7F6] via-[#E8F3F0] to-[#F6F8F7]',
-  '/admin/pricing': 'from-[#FAF8F2] via-[#F6F1E2] to-[#F4F7F5]',
-  '/admin/orders': 'from-[#F7F6F0] via-[#F4F0E4] to-[#F4F7F5]',
-  '/admin/customers': 'from-[#F3F7F4] via-[#EAF2EC] to-[#F7F6F0]',
-  '/admin/messages': 'from-[#F2F6F5] via-[#E9F2EF] to-[#F4F7F5]',
-  '/admin/inventory': 'from-[#F5F7F8] via-[#ECF1F4] to-[#F7F6F0]',
-  '/admin/coupons': 'from-[#FAF5F5] via-[#F7EEEE] to-[#F9F6F0]',
-  '/admin/reviews': 'from-[#FAF8F2] via-[#F6F1E2] to-[#F4F7F5]',
-  '/admin/analytics': 'from-[#F2F5FA] via-[#E9EEF7] to-[#F4F7F5]',
-  '/admin/cms': 'from-[#F4F7F5] via-[#ECF3EE] to-[#F7F6F0]',
-  '/admin/notifications': 'from-[#F6F5FA] via-[#EFEFF8] to-[#F4F7F5]',
-  '/admin/settings': 'from-[#F4F5F6] via-[#ECEFF1] to-[#F4F7F5]',
-  '/admin/roles': 'from-[#F5F6F8] via-[#ECEFF3] to-[#F4F7F5]',
+  '/admin': { bg: 'from-[#DCEAE2] via-[#EDF4F0] to-[#FAFCFB]', pill: '#DCEAE2' },
+  '/admin/products': { bg: 'from-[#DDE3F0] via-[#EEF1F8] to-[#FAFBFD]', pill: '#DDE3F0' },
+  '/admin/categories': { bg: 'from-[#D9EBE7] via-[#EBF5F3] to-[#FAFCFB]', pill: '#D9EBE7' },
+  '/admin/pricing': { bg: 'from-[#EFE8D0] via-[#F7F3E5] to-[#FCFAF5]', pill: '#EFE8D0' },
+  '/admin/orders': { bg: 'from-[#EDE6D3] via-[#F6F1E5] to-[#FCFBF8]', pill: '#EDE6D3' },
+  '/admin/customers': { bg: 'from-[#DCE8DF] via-[#ECF3EE] to-[#FAFCFA]', pill: '#DCE8DF' },
+  '/admin/messages': { bg: 'from-[#D9E8E3] via-[#EAF3F0] to-[#FAFCFB]', pill: '#D9E8E3' },
+  '/admin/inventory': { bg: 'from-[#DCE4EA] via-[#EDF2F5] to-[#FAFBFC]', pill: '#DCE4EA' },
+  '/admin/coupons': { bg: 'from-[#F0DFDF] via-[#F7EEEE] to-[#FCF9F9]', pill: '#F0DFDF' },
+  '/admin/reviews': { bg: 'from-[#EFE8D0] via-[#F7F3E5] to-[#FCFAF5]', pill: '#EFE8D0' },
+  '/admin/analytics': { bg: 'from-[#DBE2F0] via-[#ECEFF8] to-[#FAFBFD]', pill: '#DBE2F0' },
+  '/admin/cms': { bg: 'from-[#DCEAE2] via-[#EDF4F0] to-[#FAFCFB]', pill: '#DCEAE2' },
+  '/admin/notifications': { bg: 'from-[#E2E0F0] via-[#F0EFF8] to-[#FBFAFD]', pill: '#E2E0F0' },
+  '/admin/settings': { bg: 'from-[#DFE3E6] via-[#EFF1F3] to-[#FAFBFC]', pill: '#DFE3E6' },
+  '/admin/roles': { bg: 'from-[#DDE2EA] via-[#EDF0F5] to-[#FAFBFD]', pill: '#DDE2EA' },
 };
 
 export default function AdminLayout() {
   const { pathname } = useLocation();
+  const activeTheme = ADMIN_PAGE_GRADIENTS[pathname] || ADMIN_PAGE_GRADIENTS['/admin'];
   const {
     adminUser,
     logoutAdmin,
@@ -324,9 +325,7 @@ export default function AdminLayout() {
             animate={{ clipPath: 'circle(150% at 100% 0%)', opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className={`flex-1 p-4 sm:p-8 bg-gradient-to-br ${
-              ADMIN_PAGE_GRADIENTS[pathname] || ADMIN_PAGE_GRADIENTS['/admin']
-            }`}
+            className={`flex-1 p-4 sm:p-8 bg-gradient-to-b ${activeTheme.bg}`}
           >
             <Outlet />
           </motion.main>

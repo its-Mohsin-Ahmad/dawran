@@ -46,17 +46,17 @@ const NAV_ITEMS = [
 ];
 
 const PAGE_GRADIENTS = {
-  overview: 'from-[#F4F7F5] via-[#EEF5F1] to-[#F7F6F0]',
-  orders: 'from-[#F5F6FA] via-[#EEF1F8] to-[#F7F6F0]',
-  track: 'from-[#F2F7F6] via-[#E8F3F0] to-[#F6F8F7]',
-  wishlist: 'from-[#FAF5F5] via-[#F7EEEE] to-[#F9F6F0]',
-  cart: 'from-[#F7F6F0] via-[#F4F0E4] to-[#F4F7F5]',
-  messages: 'from-[#F2F6F5] via-[#E9F2EF] to-[#F4F7F5]',
-  notifications: 'from-[#F6F5FA] via-[#EFEFF8] to-[#F4F7F5]',
-  reviews: 'from-[#FAF8F2] via-[#F6F1E2] to-[#F4F7F5]',
-  addresses: 'from-[#F3F7F4] via-[#EAF2EC] to-[#F7F6F0]',
-  profile: 'from-[#F5F7F8] via-[#ECF1F4] to-[#F7F6F0]',
-  settings: 'from-[#F4F5F6] via-[#ECEFF1] to-[#F4F7F5]',
+  overview: { bg: 'from-[#DCEAE2] via-[#EDF4F0] to-[#FAFCFB]', pill: '#DCEAE2' },
+  orders: { bg: 'from-[#DDE3F0] via-[#EEF1F8] to-[#FAFBFD]', pill: '#DDE3F0' },
+  track: { bg: 'from-[#D9EBE7] via-[#EBF5F3] to-[#FAFCFB]', pill: '#D9EBE7' },
+  wishlist: { bg: 'from-[#F0DFDF] via-[#F7EEEE] to-[#FCF9F9]', pill: '#F0DFDF' },
+  cart: { bg: 'from-[#EDE6D3] via-[#F6F1E5] to-[#FCFBF8]', pill: '#EDE6D3' },
+  messages: { bg: 'from-[#D9E8E3] via-[#EAF3F0] to-[#FAFCFB]', pill: '#D9E8E3' },
+  notifications: { bg: 'from-[#E2E0F0] via-[#F0EFF8] to-[#FBFAFD]', pill: '#E2E0F0' },
+  reviews: { bg: 'from-[#EFE8D0] via-[#F7F3E5] to-[#FCFAF5]', pill: '#EFE8D0' },
+  addresses: { bg: 'from-[#DCE8DF] via-[#ECF3EE] to-[#FAFCFA]', pill: '#DCE8DF' },
+  profile: { bg: 'from-[#DCE4EA] via-[#EDF2F5] to-[#FAFBFC]', pill: '#DCE4EA' },
+  settings: { bg: 'from-[#DFE3E6] via-[#EFF1F3] to-[#FAFBFC]', pill: '#DFE3E6' },
 };
 
 const TIMELINE_STEPS = ['Pending', 'Confirmed', 'Processing', 'Shipped', 'Delivered'];
@@ -238,8 +238,13 @@ export default function CustomerDashboard({ user, onUpdateUser, onLogout }) {
     ? orders.find((o) => o.id.toLowerCase() === trackQuery.trim().toLowerCase())
     : customerOrders[0];
 
+  const activeTheme = PAGE_GRADIENTS[activeTab] || PAGE_GRADIENTS.overview;
+
   return (
-    <div className="h-screen overflow-hidden bg-[#F4F7F5] flex">
+    <div
+      style={{ '--pill-bg': activeTheme.pill }}
+      className="h-screen overflow-hidden bg-[#F4F7F5] flex"
+    >
       {/* Mobile Sidebar Backdrop */}
       {mobileMenu && (
         <div
@@ -354,9 +359,7 @@ export default function CustomerDashboard({ user, onUpdateUser, onLogout }) {
             animate={{ clipPath: 'circle(150% at 100% 0%)', opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className={`flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6 bg-gradient-to-br ${
-              PAGE_GRADIENTS[activeTab] || PAGE_GRADIENTS.overview
-            }`}
+            className={`flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6 bg-gradient-to-b ${activeTheme.bg}`}
           >
           {/* 1. OVERVIEW */}
           {activeTab === 'overview' && (
