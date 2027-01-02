@@ -296,6 +296,7 @@ export default function OrderDeliveryAnimation({ name, orderNumber, payment }) {
                 </g>
 
                 <circle cx="445" cy="700" r="71" fill="#101215" />
+                <circle cx="1208" cy="700" r="71" fill="#101215" />
 
                 <line x1="742" y1="673" x2="508" y2="699" stroke="#181b1f" strokeWidth="14" strokeLinecap="round" />
                 <line x1="742" y1="669" x2="508" y2="695" stroke="#353b42" strokeWidth="2.5" strokeLinecap="round" />
@@ -400,8 +401,13 @@ export default function OrderDeliveryAnimation({ name, orderNumber, payment }) {
                 />
                 <g clipPath="url(#winClip)">
                   <rect x="1220" y="404" width="128" height="72" rx="8" fill="#ffffff" opacity="0.16" />
+                  <path d="M 1212 436 Q 1226 432 1236 450 L 1244 536 L 1206 536 Z" fill="#1b2026" opacity="0.72" />
+                  <path d="M 1318 472 L 1390 462 L 1390 520 L 1304 524 Z" fill="#111418" opacity="0.86" />
+                  <line x1="1334" y1="484" x2="1288" y2="454" stroke="#14171b" strokeWidth="11" strokeLinecap="round" />
+                  <ellipse cx="1284" cy="452" rx="26" ry="7" transform="rotate(-18 1284 452)" fill="none" stroke="#0d0f12" strokeWidth="5.5" />
                   <polygon points="1248,394 1318,394 1282,538 1218,538" fill="url(#glassReflection)" />
                 </g>
+                <path d="M 1192 386 L 1192 616 L 1300 616 L 1318 588 L 1398 528 L 1384 386" fill="none" stroke="#c3cbd3" strokeWidth="1.3" />
                 <rect x="1208" y="542" width="22" height="34" rx="5" fill="#181b1f" />
                 <rect x="1364" y="606" width="26" height="12" rx="3" fill="url(#amberLampGrad)" stroke="#92400e" strokeWidth="0.8" />
                 <path
