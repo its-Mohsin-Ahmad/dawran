@@ -145,16 +145,16 @@ export default function PendulumCheckmark() {
       const bottomEdgeY = discCenter.y + discRadius;
       const heightAboveFloor = Math.max(0, floorY - bottomEdgeY);
       const normHeight = Math.min(heightAboveFloor / (discRadius * 1.4), 1);
-      const rx = discRadius * (0.96 + normHeight * 0.52);
-      const ry = discRadius * (0.14 + normHeight * 0.08);
-      const coreOpacity = (0.24 - normHeight * 0.13) * (1 - Math.abs(Math.sin(angle)) * 0.12);
+      const rx = discRadius * (1.12 + normHeight * 0.56);
+      const ry = discRadius * (0.18 + normHeight * 0.09);
+      const coreOpacity = (0.42 - normHeight * 0.16) * (1 - Math.abs(Math.sin(angle)) * 0.1);
 
       ctx.save();
       ctx.translate(discCenter.x, floorY);
       ctx.scale(1, ry / rx);
-      const outerGrad = ctx.createRadialGradient(0, 0, rx * 0.05, 0, 0, rx * 1.25);
-      outerGrad.addColorStop(0, `rgba(15, 23, 42, ${(coreOpacity * 0.72).toFixed(3)})`);
-      outerGrad.addColorStop(0.45, `rgba(22, 101, 52, ${(coreOpacity * 0.2).toFixed(3)})`);
+      const outerGrad = ctx.createRadialGradient(0, 0, rx * 0.05, 0, 0, rx * 1.3);
+      outerGrad.addColorStop(0, `rgba(15, 23, 42, ${(coreOpacity * 0.85).toFixed(3)})`);
+      outerGrad.addColorStop(0.45, `rgba(22, 101, 52, ${(coreOpacity * 0.28).toFixed(3)})`);
       outerGrad.addColorStop(1, 'rgba(15, 23, 42, 0)');
       ctx.fillStyle = outerGrad;
       ctx.beginPath();

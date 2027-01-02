@@ -113,14 +113,14 @@ export default function OrderDeliveryAnimation({ name, orderNumber, payment }) {
           <defs>
             <linearGradient id="groundStripGrad" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stopColor="#0f172a" stopOpacity="0.00" />
-              <stop offset="38%" stopColor="#0f172a" stopOpacity="0.16" />
-              <stop offset="52%" stopColor="#0f172a" stopOpacity="0.24" />
-              <stop offset="72%" stopColor="#0f172a" stopOpacity="0.10" />
+              <stop offset="32%" stopColor="#0f172a" stopOpacity="0.28" />
+              <stop offset="52%" stopColor="#0f172a" stopOpacity="0.42" />
+              <stop offset="76%" stopColor="#0f172a" stopOpacity="0.18" />
               <stop offset="100%" stopColor="#0f172a" stopOpacity="0.00" />
             </linearGradient>
             <radialGradient id="tireShadowGrad" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#020617" stopOpacity="0.64" />
-              <stop offset="50%" stopColor="#0f172a" stopOpacity="0.34" />
+              <stop offset="0%" stopColor="#020617" stopOpacity="0.82" />
+              <stop offset="55%" stopColor="#0f172a" stopOpacity="0.48" />
               <stop offset="100%" stopColor="#0f172a" stopOpacity="0.00" />
             </radialGradient>
             <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
@@ -273,9 +273,9 @@ export default function OrderDeliveryAnimation({ name, orderNumber, payment }) {
 
           <g ref={truckMasterRef} transform="translate(0, 0)">
             <g>
-              <rect x="75" y="756" width="1410" height="28" rx="14" fill="url(#groundStripGrad)" filter="url(#softBlur)" />
-              <ellipse cx="430" cy="770" rx="112" ry="12" fill="url(#tireShadowGrad)" />
-              <ellipse cx="1220" cy="770" rx="108" ry="12" fill="url(#tireShadowGrad)" />
+              <rect x="65" y="752" width="1430" height="36" rx="18" fill="url(#groundStripGrad)" filter="url(#softBlur)" />
+              <ellipse cx="430" cy="770" rx="126" ry="15" fill="url(#tireShadowGrad)" />
+              <ellipse cx="1220" cy="770" rx="122" ry="15" fill="url(#tireShadowGrad)" />
             </g>
 
             <g ref={exhaustPuffsRef} opacity="0">
