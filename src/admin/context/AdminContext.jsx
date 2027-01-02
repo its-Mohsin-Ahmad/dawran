@@ -380,6 +380,22 @@ export function AdminProvider({ children }) {
   };
 
   // Order Actions
+  const addOrder = (order) => {
+    setOrders((prev) => [order, ...prev]);
+    setNotifications((prev) => [
+      {
+        id: `not-${Date.now()}`,
+        type: 'order',
+        title: `New Order ${order.id}`,
+        message: `${order.customerName} placed an order for PKR ${(order.total || 0).toLocaleString()}`,
+        time: 'Just now',
+        read: false,
+      },
+      ...prev,
+    ]);
+    logActivity(`New order ${order.id} placed by ${order.customerName}`);
+  };
+
   const updateOrderStatus = (orderId, newStatus) => {
     setOrders((prev) =>
       prev.map((o) =>
@@ -453,6 +469,7 @@ export function AdminProvider({ children }) {
         categories,
         setCategories,
         orders,
+        addOrder,
         updateOrderStatus,
         updateOrderPaymentStatus,
         updateOrderNotes,

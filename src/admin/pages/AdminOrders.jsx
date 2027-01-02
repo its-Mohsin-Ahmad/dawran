@@ -291,6 +291,27 @@ export default function AdminOrders() {
                 </div>
               </div>
 
+              {/* Payment Screenshot (if Online Payment) */}
+              {activeOrder.paymentScreenshot && (
+                <div>
+                  <h3 className="text-xs font-semibold uppercase text-[#718078] mb-2">
+                    Online Payment Screenshot
+                  </h3>
+                  <a
+                    href={activeOrder.paymentScreenshot}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block border border-[#E8EEEA] rounded-xl p-2 bg-[#F4F7F5]"
+                  >
+                    <img
+                      src={activeOrder.paymentScreenshot}
+                      alt="Payment proof"
+                      className="max-h-56 rounded-lg object-contain mx-auto"
+                    />
+                  </a>
+                </div>
+              )}
+
               {/* Private Notes */}
               <div>
                 <label className="block text-xs font-semibold text-[#718078] uppercase mb-1">

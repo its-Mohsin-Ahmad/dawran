@@ -16,11 +16,13 @@ import OrderDeliveryAnimation from '../components/OrderDeliveryAnimation';
 import { supabase } from '../lib/supabase';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
+import { useAdmin } from '../admin/context/AdminContext';
 import { formatPKR } from '../utils/format';
 
 export default function Checkout() {
   const { items, subtotal, clearCart } = useCart();
   const { addToast } = useToast();
+  const { addOrder } = useAdmin();
 
   const [form, setForm] = useState({
     fullName: '',
@@ -83,11 +85,31 @@ export default function Checkout() {
       );
       return;
     }
-    const orderNumber = `DWR-${Math.floor(100000 + Math.random() * 900000)}`;
+    const orderNumber = `#DWR${Math.floor(100000 + Math.random() * 900000)}`;
     const paymentLabel =
       form.payment === 'online'
         ? 'Online Payment (Screenshot Verified)'
         : 'Cash on Delivery';
+
+    addOrder({
+      id: orderNumber,
+      customerName: form.fullName,
+      customerEmail: form.email,
+      phone: form.phone,
+      address: `${form.address}, ${form.city}`,
+      items: items.map((i) => ({
+        name: i.name,
+        qty: i.quantity,
+        price: i.price,
+      })),
+      total,
+      paymentMethod: form.payment === 'online' ? 'Online Payment' : 'COD',
+      paymentStatus: form.payment === 'online' ? 'Paid' : 'Pending',
+      paymentScreenshot: paymentScreenshot || null,
+      status: 'Pending',
+      date: new Date().toISOString().slice(0, 10),
+      time: 'Just now',
+    });
 
     // Save order to Supabase (non-blocking if schema not yet applied)
     supabase
