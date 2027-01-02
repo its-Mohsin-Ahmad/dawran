@@ -224,7 +224,7 @@ export default function CustomerDashboard({ user, onUpdateUser, onLogout }) {
     : customerOrders[0];
 
   return (
-    <div className="min-h-screen bg-[#F4F7F5] flex">
+    <div className="h-screen overflow-hidden bg-[#F4F7F5] flex">
       {/* Mobile Sidebar Backdrop */}
       {mobileMenu && (
         <div
@@ -308,7 +308,7 @@ export default function CustomerDashboard({ user, onUpdateUser, onLogout }) {
       </aside>
 
       {/* Main Content */}
-      <div className="flex-1 min-w-0 flex flex-col">
+      <div className="flex-1 min-w-0 h-screen overflow-y-auto flex flex-col">
         {/* Topbar */}
         <header className="h-16 bg-white border-b border-[#E8EEEA] px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30">
           <div className="flex items-center gap-3">

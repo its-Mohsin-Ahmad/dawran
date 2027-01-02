@@ -67,6 +67,7 @@ function ProtectedAdminRoute({ children }) {
 function AppShell() {
   const { pathname } = useLocation();
   const isAdminRoute = pathname.startsWith('/admin');
+  const isAccountRoute = pathname.startsWith('/account');
 
   if (isAdminRoute) {
     return (
@@ -133,7 +134,7 @@ function AppShell() {
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </main>
-              <Footer />
+              {!isAccountRoute && <Footer />}
               <CartDrawer />
               <ToastContainer />
             </div>
