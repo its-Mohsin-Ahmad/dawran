@@ -80,36 +80,33 @@ export default function AdminLayout() {
   };
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#103F35] text-white select-none">
-      {/* Brand Header */}
-      <div className="px-5 py-6 flex items-center justify-between border-b border-white/10">
-        {!collapsed && (
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#0B302A] border border-[#D6A642]/40 flex items-center justify-center shrink-0">
-              <span className="font-heading text-lg font-extrabold text-[#D6A642]">D</span>
-            </div>
-            <div>
-              <div className="font-heading text-base font-bold tracking-[0.18em] leading-none">
-                DAWRAN
-              </div>
-              <div className="text-[9px] uppercase tracking-[0.2em] text-[#D6A642] mt-1">
-                Luxury Lifestyle
-              </div>
-            </div>
-          </div>
-        )}
+    <div className="flex flex-col h-full bg-[#2F4540] text-white select-none">
+      {/* Admin Profile & Brand Header */}
+      <div className="px-4 pt-6 pb-5 flex flex-col items-center text-center border-b border-white/10 relative">
         <button
           type="button"
           onClick={() => setCollapsed((c) => !c)}
-          className="hidden lg:flex w-7 h-7 rounded-lg bg-[#0B302A] text-white/75 hover:text-white items-center justify-center cursor-pointer"
+          className="hidden lg:flex w-7 h-7 rounded-lg bg-white/10 text-white/75 hover:text-white items-center justify-center cursor-pointer absolute top-3 right-3"
           aria-label="Toggle sidebar"
         >
           {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
         </button>
+
+        <div className="w-14 h-14 rounded-full bg-[#103F35] ring-2 ring-[#D6A642] flex items-center justify-center text-lg font-bold text-[#D6A642] shadow-md">
+          {adminUser.name?.charAt(0)?.toUpperCase() || 'A'}
+        </div>
+        {!collapsed && (
+          <div className="mt-3">
+            <div className="font-heading text-xs font-bold tracking-[0.16em] uppercase text-white">
+              {adminUser.name || 'DAWRAN ADMIN'}
+            </div>
+            <div className="text-[11px] text-white/60 mt-0.5">{adminUser.role}</div>
+          </div>
+        )}
       </div>
 
-      {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1 no-scrollbar">
+      {/* Curved-Pill Navigation */}
+      <nav className="flex-1 overflow-y-auto pl-3 py-4 space-y-1 no-scrollbar">
         {allowedNav.map((item) => {
           const Icon = item.icon;
           const badge = getBadge(item.badgeKey);
@@ -121,21 +118,29 @@ export default function AdminLayout() {
               onClick={() => setMobileOpen(false)}
               title={collapsed ? item.label : undefined}
               className={({ isActive }) =>
-                `flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
+                `flex items-center justify-between pl-4 pr-3 py-2.5 rounded-l-full text-xs font-semibold transition-all duration-200 ${
                   isActive
-                    ? 'bg-gradient-to-r from-[#E6C27A] to-[#D6A642] text-[#172522] shadow-md font-semibold'
-                    : 'text-white/80 hover:bg-[#0B302A] hover:text-white'
+                    ? 'bg-[#F4F7F5] text-[#172522] shadow-sm'
+                    : 'text-white/80 hover:bg-white/10 hover:text-white'
                 }`
               }
             >
-              <span className="flex items-center gap-3 min-w-0">
-                <Icon className="w-4 h-4 shrink-0" />
-                {!collapsed && <span className="truncate">{item.label}</span>}
-              </span>
-              {!collapsed && badge && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#D6A642] text-[#172522]">
-                  {badge}
-                </span>
+              {({ isActive }) => (
+                <>
+                  <span className="flex items-center gap-3 min-w-0">
+                    <Icon
+                      className={`w-4 h-4 shrink-0 ${
+                        isActive ? 'text-[#D6A642]' : 'text-[#D6A642]/80'
+                      }`}
+                    />
+                    {!collapsed && <span className="truncate tracking-wide">{item.label}</span>}
+                  </span>
+                  {!collapsed && badge && (
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#D6A642] text-[#172522]">
+                      {badge}
+                    </span>
+                  )}
+                </>
               )}
             </NavLink>
           );

@@ -235,35 +235,43 @@ export default function CustomerDashboard({ user, onUpdateUser, onLogout }) {
 
       {/* Left Sidebar */}
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-50 h-screen bg-[#103F35] text-white flex flex-col justify-between transition-all duration-300 shrink-0 ${
+        className={`fixed lg:sticky top-0 left-0 z-50 h-screen bg-[#2F4540] text-white flex flex-col justify-between transition-all duration-300 shrink-0 ${
           collapsed ? 'w-20' : 'w-64'
         } ${mobileMenu ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
-        <div>
-          <div className="h-16 px-4 flex items-center justify-between border-b border-white/10">
-            {!collapsed && (
-              <div>
-                <p className="text-sm font-bold tracking-[0.2em]">DAWRAN</p>
-                <p className="text-[9px] tracking-[0.22em] text-[#D6A642] uppercase">
-                  Client Concierge
-                </p>
-              </div>
-            )}
+        <div className="flex flex-col flex-1 min-h-0">
+          {/* Top Profile / Brand Header */}
+          <div className="px-4 pt-6 pb-5 flex flex-col items-center text-center border-b border-white/10 relative">
             <button
               onClick={() => setCollapsed(!collapsed)}
-              className="hidden lg:flex p-1.5 rounded-lg hover:bg-white/10 text-white/80"
+              className="hidden lg:flex p-1.5 rounded-lg hover:bg-white/10 text-white/70 absolute top-3 right-3"
             >
               {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
             </button>
             <button
               onClick={() => setMobileMenu(false)}
-              className="lg:hidden p-1.5 rounded-lg hover:bg-white/10"
+              className="lg:hidden p-1.5 rounded-lg hover:bg-white/10 absolute top-3 right-3"
             >
               <X className="w-5 h-5" />
             </button>
+
+            <div className="w-14 h-14 rounded-full bg-[#103F35] ring-2 ring-[#D6A642] flex items-center justify-center text-lg font-bold text-[#D6A642] shadow-md">
+              {user.name?.charAt(0)?.toUpperCase() || 'D'}
+            </div>
+            {!collapsed && (
+              <div className="mt-3">
+                <p className="text-xs font-bold tracking-[0.14em] uppercase text-white truncate max-w-[180px]">
+                  {user.name}
+                </p>
+                <p className="text-[11px] text-white/60 truncate max-w-[180px] mt-0.5">
+                  {user.email}
+                </p>
+              </div>
+            )}
           </div>
 
-          <nav className="p-2.5 space-y-1 overflow-y-auto max-h-[calc(100vh-140px)]">
+          {/* Curved-Pill Navigation */}
+          <nav className="py-4 pl-3 space-y-1 overflow-y-auto flex-1">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = activeTab === item.id;
@@ -275,31 +283,25 @@ export default function CustomerDashboard({ user, onUpdateUser, onLogout }) {
                     setMobileMenu(false);
                   }}
                   title={collapsed ? item.label : undefined}
-                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition ${
+                  className={`w-full flex items-center gap-3 px-4 py-2.5 text-xs font-semibold transition-all ${
                     active
-                      ? 'bg-[#D6A642] text-[#0B302A] font-bold shadow-sm'
-                      : 'text-white/80 hover:bg-white/10 hover:text-white'
+                      ? 'bg-[#F4F7F5] text-[#172522] rounded-l-full shadow-sm'
+                      : 'text-white/80 hover:bg-white/10 hover:text-white rounded-l-full'
                   }`}
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
-                  {!collapsed && <span className="truncate">{item.label}</span>}
+                  <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#D6A642]' : 'text-[#D6A642]/80'}`} />
+                  {!collapsed && <span className="truncate tracking-wide">{item.label}</span>}
                 </button>
               );
             })}
           </nav>
         </div>
 
-        {/* Bottom Customer Card & Logout */}
-        <div className="p-3 border-t border-white/10 bg-[#0B302A]">
-          {!collapsed && (
-            <div className="mb-2 px-1">
-              <p className="text-xs font-bold truncate">{user.name}</p>
-              <p className="text-[11px] text-white/60 truncate">{user.email}</p>
-            </div>
-          )}
+        {/* Bottom Logout */}
+        <div className="p-3 border-t border-white/10">
           <button
             onClick={onLogout}
-            className="w-full flex items-center justify-center gap-2 py-2 rounded-xl bg-white/10 hover:bg-red-500/20 text-xs font-semibold text-white transition"
+            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-full bg-white/10 hover:bg-red-500/20 text-xs font-semibold text-white transition"
           >
             <LogOut className="w-4 h-4 text-[#D6A642]" />
             {!collapsed && <span>Logout</span>}
