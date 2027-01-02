@@ -404,7 +404,7 @@ export function AdminProvider({ children }) {
               ...o,
               status: newStatus,
               timeline: [
-                ...o.timeline,
+                ...(o.timeline || []),
                 { status: newStatus, time: new Date().toISOString().slice(0, 16).replace('T', ' '), note: `Updated to ${newStatus}` },
               ],
             }
