@@ -1,6 +1,5 @@
 import React, { useState, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import {
   LayoutDashboard,
   Package,
@@ -284,27 +283,14 @@ export default function CustomerDashboard({ user, onUpdateUser, onLogout }) {
                     setMobileMenu(false);
                   }}
                   title={collapsed ? item.label : undefined}
-                  className={`relative w-full flex items-center gap-3 px-4 py-2.5 text-xs font-semibold transition-colors outline-none focus:outline-none ${
+                  className={`w-full flex items-center gap-3 px-4 py-2.5 text-xs font-semibold transition-all outline-none focus:outline-none ${
                     active
-                      ? 'text-[#172522]'
+                      ? 'sidebar-active-pill'
                       : 'text-white/80 hover:bg-white/10 hover:text-white rounded-l-full'
                   }`}
                 >
-                  {active && (
-                    <motion.div
-                      layoutId="customer-sidebar-pill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      className="sidebar-active-pill absolute inset-0"
-                    />
-                  )}
-                  <Icon
-                    className={`relative z-10 w-4 h-4 shrink-0 ${
-                      active ? 'text-[#D6A642]' : 'text-[#D6A642]/80'
-                    }`}
-                  />
-                  {!collapsed && (
-                    <span className="relative z-10 truncate tracking-wide">{item.label}</span>
-                  )}
+                  <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#D6A642]' : 'text-[#D6A642]/80'}`} />
+                  {!collapsed && <span className="truncate tracking-wide">{item.label}</span>}
                 </button>
               );
             })}
