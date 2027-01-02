@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { RotateCcw, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 const T_LOWER_END = 2.4;
 const T_RETRACT_END = 3.4;
@@ -26,7 +26,6 @@ export default function OrderDeliveryAnimation({ name, orderNumber, payment }) {
   const exhaustPuffsRef = useRef(null);
 
   const [finished, setFinished] = useState(false);
-  const [replayKey, setReplayKey] = useState(0);
 
   useEffect(() => {
     setFinished(false);
@@ -62,7 +61,7 @@ export default function OrderDeliveryAnimation({ name, orderNumber, payment }) {
         craneY = -540;
         containerY = 0;
         bodyBounceY = Math.sin(p * Math.PI * 10) * 1.2 * Math.min(1, p * 4);
-        truckX = easeInCubic(p) * 1720;
+        truckX = easeInCubic(p) * 2400;
         exhaustOpacity = p < 0.35 ? Math.sin((p / 0.35) * Math.PI) * 0.85 : 0;
       }
 
@@ -99,7 +98,7 @@ export default function OrderDeliveryAnimation({ name, orderNumber, payment }) {
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [replayKey]);
+  }, []);
 
   return (
     <div className="min-h-[82vh] bg-white flex flex-col items-center justify-center overflow-hidden relative px-4 py-8">
@@ -510,20 +509,12 @@ export default function OrderDeliveryAnimation({ name, orderNumber, payment }) {
         </svg>
       </div>
 
-      {/* Action Buttons */}
+      {/* Action Button */}
       <div
-        className={`flex flex-wrap items-center justify-center gap-3 mt-4 transition-opacity duration-500 ${
+        className={`flex items-center justify-center mt-4 transition-opacity duration-500 ${
           finished ? 'opacity-100' : 'opacity-80'
         }`}
       >
-        <button
-          type="button"
-          onClick={() => setReplayKey((k) => k + 1)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#E8EEEA] bg-white hover:bg-[#F7F6F0] text-xs font-semibold text-[#172522] transition cursor-pointer"
-        >
-          <RotateCcw className="w-3.5 h-3.5" />
-          Replay Dispatch
-        </button>
         <Link
           to="/shop"
           className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#103F35] hover:bg-[#0B302A] text-white text-xs font-semibold transition"
