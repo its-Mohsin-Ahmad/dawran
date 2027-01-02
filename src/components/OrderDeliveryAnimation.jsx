@@ -258,6 +258,10 @@ export default function OrderDeliveryAnimation({ name, orderNumber, payment }) {
               <rect x="0" y="0" width="7" height="16" fill="#111316" />
             </pattern>
 
+            <clipPath id="containerInnerClip">
+              <rect x="134" y="381" width="974" height="218" />
+            </clipPath>
+
             <clipPath id="winClip">
               <path d="M 1212 396 L 1350 396 Q 1363 396 1367 411 L 1384 491 Q 1385 505 1370 510 L 1222 534 Q 1209 535 1209 521 L 1207 408 Q 1207 396 1212 396 Z" />
             </clipPath>
@@ -454,8 +458,8 @@ export default function OrderDeliveryAnimation({ name, orderNumber, payment }) {
               <rect x="116" y="365" width="18" height="253" fill="#141619" />
               <rect x="1108" y="365" width="18" height="253" fill="#141619" />
 
-              <g>
-                <g fill="#f8fafc" transform="translate(178, 466)">
+              <g clipPath="url(#containerInnerClip)">
+                <g fill="#f8fafc" transform="translate(166, 470) scale(0.84)">
                   <path d="M 0 0 L 42 0 Q 64 0 64 24 Q 64 48 42 48 L 0 48 Z M 11 10 L 11 38 L 41 38 Q 52 38 52 24 Q 52 10 41 10 Z" fillRule="evenodd" />
                   <path d="M 74 48 L 103 0 L 114 0 L 143 48 L 130 48 L 108.5 12 L 87 48 Z" />
                   <path d="M 150 0 L 162 0 L 176 34 L 190 0 L 201 0 L 215 34 L 229 0 L 241 0 L 220 48 L 209 48 L 195.5 16 L 182 48 L 171 48 Z" />
@@ -464,12 +468,12 @@ export default function OrderDeliveryAnimation({ name, orderNumber, payment }) {
                   <path d="M 406 48 L 406 0 L 417 0 L 451 35 L 451 0 L 462 0 L 462 48 L 451 48 L 417 13 L 417 48 Z" />
                 </g>
 
-                <line x1="666" y1="452" x2="666" y2="532" stroke="#f8fafc" strokeWidth="2.5" opacity="0.92" />
+                <line x1="582" y1="450" x2="582" y2="532" stroke="#f8fafc" strokeWidth="2.5" opacity="0.92" />
 
-                <text x="692" y="486" fill="#ffffff" fontFamily="Inter, system-ui, sans-serif" fontSize="31" fontWeight="700" letterSpacing="-0.4">
+                <text x="608" y="485" fill="#ffffff" fontFamily="Inter, system-ui, sans-serif" fontSize="28" fontWeight="700" letterSpacing="-0.3">
                   Thank You, {name}
                 </text>
-                <text x="692" y="518" fill="#e2e8f0" fontFamily="Inter, system-ui, sans-serif" fontSize="16.5" fontWeight="400">
+                <text x="608" y="516" fill="#e2e8f0" fontFamily="Inter, system-ui, sans-serif" fontSize="14.5" fontWeight="400">
                   Your order <tspan fill="#ffffff" fontWeight="700">{orderNumber}</tspan> has been placed via <tspan fill="#ffffff" fontWeight="700">{payment}.</tspan>
                 </text>
               </g>
