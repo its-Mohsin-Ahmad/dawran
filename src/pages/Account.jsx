@@ -302,11 +302,9 @@ export default function Account({ initialMode = 'login' }) {
 
           <div className="auth-animate relative z-10">
             <div className="flex items-center gap-3">
-              <img
-                src="/assets/logo.png"
-                alt="DAWRAN"
-                className="h-9 w-auto object-contain brightness-0 invert"
-              />
+              <div className="w-10 h-10 rounded-xl bg-[#D6A642] text-[#0B302A] flex items-center justify-center font-heading font-extrabold text-xl shadow-md">
+                D
+              </div>
               <div>
                 <p className="text-sm font-bold tracking-[0.22em] text-white">DAWRAN</p>
                 <p className="text-[10px] tracking-[0.24em] text-[#D6A642] uppercase">
