@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   LayoutDashboard,
   Package,
@@ -43,6 +44,20 @@ const NAV_ITEMS = [
   { id: 'profile', label: 'My Profile', icon: User },
   { id: 'settings', label: 'Settings', icon: Settings },
 ];
+
+const PAGE_GRADIENTS = {
+  overview: 'from-[#F4F7F5] via-[#EEF5F1] to-[#F7F6F0]',
+  orders: 'from-[#F5F6FA] via-[#EEF1F8] to-[#F7F6F0]',
+  track: 'from-[#F2F7F6] via-[#E8F3F0] to-[#F6F8F7]',
+  wishlist: 'from-[#FAF5F5] via-[#F7EEEE] to-[#F9F6F0]',
+  cart: 'from-[#F7F6F0] via-[#F4F0E4] to-[#F4F7F5]',
+  messages: 'from-[#F2F6F5] via-[#E9F2EF] to-[#F4F7F5]',
+  notifications: 'from-[#F6F5FA] via-[#EFEFF8] to-[#F4F7F5]',
+  reviews: 'from-[#FAF8F2] via-[#F6F1E2] to-[#F4F7F5]',
+  addresses: 'from-[#F3F7F4] via-[#EAF2EC] to-[#F7F6F0]',
+  profile: 'from-[#F5F7F8] via-[#ECF1F4] to-[#F7F6F0]',
+  settings: 'from-[#F4F5F6] via-[#ECEFF1] to-[#F4F7F5]',
+};
 
 const TIMELINE_STEPS = ['Pending', 'Confirmed', 'Processing', 'Shipped', 'Delivered'];
 
@@ -310,9 +325,9 @@ export default function CustomerDashboard({ user, onUpdateUser, onLogout }) {
       </aside>
 
       {/* Main Content */}
-      <div className="flex-1 min-w-0 h-screen overflow-y-auto flex flex-col">
+      <div className="flex-1 min-w-0 h-screen overflow-y-auto flex flex-col relative bg-[#F4F7F5]">
         {/* Topbar */}
-        <header className="h-16 bg-white border-b border-[#E8EEEA] px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30">
+        <header className="h-16 bg-white/90 backdrop-blur-sm border-b border-[#E8EEEA] px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileMenu(true)}
@@ -332,7 +347,17 @@ export default function CustomerDashboard({ user, onUpdateUser, onLogout }) {
           </Link>
         </header>
 
-        <main className="p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
+        <AnimatePresence mode="wait">
+          <motion.main
+            key={activeTab}
+            initial={{ clipPath: 'circle(0% at 100% 0%)', opacity: 0.7 }}
+            animate={{ clipPath: 'circle(150% at 100% 0%)', opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className={`flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6 bg-gradient-to-br ${
+              PAGE_GRADIENTS[activeTab] || PAGE_GRADIENTS.overview
+            }`}
+          >
           {/* 1. OVERVIEW */}
           {activeTab === 'overview' && (
             <div className="space-y-6">
@@ -1022,7 +1047,8 @@ export default function CustomerDashboard({ user, onUpdateUser, onLogout }) {
               </div>
             </div>
           )}
-        </main>
+          </motion.main>
+        </AnimatePresence>
       </div>
     </div>
   );

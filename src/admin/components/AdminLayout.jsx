@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { NavLink, Outlet, useNavigate, Link } from 'react-router-dom';
+import { NavLink, Outlet, useNavigate, Link, useLocation } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   LayoutDashboard,
   ShoppingBag,
@@ -44,7 +45,26 @@ const NAV_ITEMS = [
   { to: '/admin/roles', label: 'Admin Roles', icon: Shield, roles: ['Super Admin'] },
 ];
 
+const ADMIN_PAGE_GRADIENTS = {
+  '/admin': 'from-[#F4F7F5] via-[#EEF5F1] to-[#F7F6F0]',
+  '/admin/products': 'from-[#F5F6FA] via-[#EEF1F8] to-[#F7F6F0]',
+  '/admin/categories': 'from-[#F2F7F6] via-[#E8F3F0] to-[#F6F8F7]',
+  '/admin/pricing': 'from-[#FAF8F2] via-[#F6F1E2] to-[#F4F7F5]',
+  '/admin/orders': 'from-[#F7F6F0] via-[#F4F0E4] to-[#F4F7F5]',
+  '/admin/customers': 'from-[#F3F7F4] via-[#EAF2EC] to-[#F7F6F0]',
+  '/admin/messages': 'from-[#F2F6F5] via-[#E9F2EF] to-[#F4F7F5]',
+  '/admin/inventory': 'from-[#F5F7F8] via-[#ECF1F4] to-[#F7F6F0]',
+  '/admin/coupons': 'from-[#FAF5F5] via-[#F7EEEE] to-[#F9F6F0]',
+  '/admin/reviews': 'from-[#FAF8F2] via-[#F6F1E2] to-[#F4F7F5]',
+  '/admin/analytics': 'from-[#F2F5FA] via-[#E9EEF7] to-[#F4F7F5]',
+  '/admin/cms': 'from-[#F4F7F5] via-[#ECF3EE] to-[#F7F6F0]',
+  '/admin/notifications': 'from-[#F6F5FA] via-[#EFEFF8] to-[#F4F7F5]',
+  '/admin/settings': 'from-[#F4F5F6] via-[#ECEFF1] to-[#F4F7F5]',
+  '/admin/roles': 'from-[#F5F6F8] via-[#ECEFF3] to-[#F4F7F5]',
+};
+
 export default function AdminLayout() {
+  const { pathname } = useLocation();
   const {
     adminUser,
     logoutAdmin,
@@ -297,9 +317,20 @@ export default function AdminLayout() {
         </header>
 
         {/* Page Body */}
-        <main className="flex-1 p-4 sm:p-8">
-          <Outlet />
-        </main>
+        <AnimatePresence mode="wait">
+          <motion.main
+            key={pathname}
+            initial={{ clipPath: 'circle(0% at 100% 0%)', opacity: 0.7 }}
+            animate={{ clipPath: 'circle(150% at 100% 0%)', opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className={`flex-1 p-4 sm:p-8 bg-gradient-to-br ${
+              ADMIN_PAGE_GRADIENTS[pathname] || ADMIN_PAGE_GRADIENTS['/admin']
+            }`}
+          >
+            <Outlet />
+          </motion.main>
+        </AnimatePresence>
       </div>
     </div>
   );
