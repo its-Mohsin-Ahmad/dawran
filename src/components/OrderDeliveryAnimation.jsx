@@ -102,7 +102,7 @@ export default function OrderDeliveryAnimation({ name, orderNumber, payment }) {
   }, []);
 
   return (
-    <div className="min-h-[82vh] bg-white flex flex-col items-center justify-center overflow-hidden relative px-4 py-8">
+    <div className="fixed inset-0 z-50 bg-white flex flex-col items-center justify-center overflow-hidden px-4 py-8">
       {!finished ? (
         <div className="w-full max-w-[1500px] flex items-center justify-center overflow-hidden">
         <svg
@@ -432,20 +432,54 @@ export default function OrderDeliveryAnimation({ name, orderNumber, payment }) {
                 <g ref={rearWheelSpinRef}>
                   <circle r="72" fill="url(#tireRubberGrad)" />
                   <circle r="69" fill="none" stroke="#282c32" strokeWidth="1.6" />
-                  <circle r="65" fill="none" stroke="#1d2026" strokeWidth="2" strokeDasharray="10 12" />
+                  <circle r="65" fill="none" stroke="#1d2026" strokeWidth="2.5" strokeDasharray="10 12" />
+                  <circle r="54" fill="none" stroke="#121417" strokeWidth="3" />
                   <circle r="44" fill="url(#silverRimGrad)" stroke="#687078" strokeWidth="1.2" />
                   <circle r="35" fill="url(#rimDishInner)" stroke="#5b626a" strokeWidth="1" />
+                  <g fill="#1d2126">
+                    <rect x="23" y="-4" width="8" height="8" rx="3.5" transform="rotate(0)" />
+                    <rect x="23" y="-4" width="8" height="8" rx="3.5" transform="rotate(60)" />
+                    <rect x="23" y="-4" width="8" height="8" rx="3.5" transform="rotate(120)" />
+                    <rect x="23" y="-4" width="8" height="8" rx="3.5" transform="rotate(180)" />
+                    <rect x="23" y="-4" width="8" height="8" rx="3.5" transform="rotate(240)" />
+                    <rect x="23" y="-4" width="8" height="8" rx="3.5" transform="rotate(300)" />
+                  </g>
                   <circle r="13.5" fill="url(#hubCapGrad)" stroke="#4b525a" strokeWidth="1.2" />
+                  <g fill="#dbe0e5" stroke="#363c44" strokeWidth="0.7">
+                    <circle cx="17.5" cy="0" r="2.7" transform="rotate(30)" />
+                    <circle cx="17.5" cy="0" r="2.7" transform="rotate(90)" />
+                    <circle cx="17.5" cy="0" r="2.7" transform="rotate(150)" />
+                    <circle cx="17.5" cy="0" r="2.7" transform="rotate(210)" />
+                    <circle cx="17.5" cy="0" r="2.7" transform="rotate(270)" />
+                    <circle cx="17.5" cy="0" r="2.7" transform="rotate(330)" />
+                  </g>
                 </g>
               </g>
               <g transform="translate(1220, 700)">
                 <g ref={frontWheelSpinRef}>
                   <circle r="72" fill="url(#tireRubberGrad)" />
                   <circle r="69" fill="none" stroke="#282c32" strokeWidth="1.6" />
-                  <circle r="65" fill="none" stroke="#1d2026" strokeWidth="2" strokeDasharray="10 12" />
+                  <circle r="65" fill="none" stroke="#1d2026" strokeWidth="2.5" strokeDasharray="10 12" />
+                  <circle r="54" fill="none" stroke="#121417" strokeWidth="3" />
                   <circle r="44" fill="url(#silverRimGrad)" stroke="#687078" strokeWidth="1.2" />
                   <circle r="35" fill="url(#rimDishInner)" stroke="#5b626a" strokeWidth="1" />
+                  <g fill="#1d2126">
+                    <rect x="23" y="-4" width="8" height="8" rx="3.5" transform="rotate(0)" />
+                    <rect x="23" y="-4" width="8" height="8" rx="3.5" transform="rotate(60)" />
+                    <rect x="23" y="-4" width="8" height="8" rx="3.5" transform="rotate(120)" />
+                    <rect x="23" y="-4" width="8" height="8" rx="3.5" transform="rotate(180)" />
+                    <rect x="23" y="-4" width="8" height="8" rx="3.5" transform="rotate(240)" />
+                    <rect x="23" y="-4" width="8" height="8" rx="3.5" transform="rotate(300)" />
+                  </g>
                   <circle r="13.5" fill="url(#hubCapGrad)" stroke="#4b525a" strokeWidth="1.2" />
+                  <g fill="#dbe0e5" stroke="#363c44" strokeWidth="0.7">
+                    <circle cx="17.5" cy="0" r="2.7" transform="rotate(30)" />
+                    <circle cx="17.5" cy="0" r="2.7" transform="rotate(90)" />
+                    <circle cx="17.5" cy="0" r="2.7" transform="rotate(150)" />
+                    <circle cx="17.5" cy="0" r="2.7" transform="rotate(210)" />
+                    <circle cx="17.5" cy="0" r="2.7" transform="rotate(270)" />
+                    <circle cx="17.5" cy="0" r="2.7" transform="rotate(330)" />
+                  </g>
                 </g>
               </g>
             </g>
