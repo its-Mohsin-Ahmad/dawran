@@ -330,9 +330,9 @@ export default function CustomerDashboard({ user, onUpdateUser, onLogout }) {
       </aside>
 
       {/* Main Content */}
-      <div className="flex-1 min-w-0 h-screen overflow-y-auto flex flex-col relative bg-[#F4F7F5]">
+      <div className={`flex-1 min-w-0 h-screen overflow-y-auto flex flex-col relative bg-gradient-to-b ${activeTheme.bg}`}>
         {/* Topbar */}
-        <header className="h-16 bg-white/90 backdrop-blur-sm border-b border-[#E8EEEA] px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30">
+        <header className="h-16 bg-transparent border-b border-black/5 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30 backdrop-blur-sm">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileMenu(true)}
@@ -359,7 +359,7 @@ export default function CustomerDashboard({ user, onUpdateUser, onLogout }) {
             animate={{ clipPath: 'circle(150% at 100% 0%)', opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className={`flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6 bg-gradient-to-b ${activeTheme.bg}`}
+            className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6"
           >
           {/* 1. OVERVIEW */}
           {activeTab === 'overview' && (
