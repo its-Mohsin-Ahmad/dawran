@@ -188,7 +188,10 @@ export default function AdminLayout() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F4F7F5] text-[#172522] flex">
+    <div
+      style={{ '--pill-bg': activeTheme.pill }}
+      className="min-h-screen bg-[#F4F7F5] text-[#172522] flex"
+    >
       {/* Desktop Fixed Sidebar */}
       <aside
         className={`hidden lg:block shrink-0 transition-all duration-300 sticky top-0 h-screen ${
@@ -223,9 +226,14 @@ export default function AdminLayout() {
       )}
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div
+        style={{
+          background: `linear-gradient(to bottom, ${activeTheme.pill} 0%, ${activeTheme.pill} 42%, #FAFCFB 100%)`,
+        }}
+        className="flex-1 flex flex-col min-w-0"
+      >
         {/* Top Navigation */}
-        <header className="sticky top-0 z-30 bg-[#F4F7F5]/90 backdrop-blur-md border-b border-[#E8EEEA] px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 bg-transparent backdrop-blur-md border-b border-black/5 px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 flex-1">
             <button
               type="button"
@@ -325,7 +333,7 @@ export default function AdminLayout() {
             animate={{ clipPath: 'circle(150% at 100% 0%)', opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className={`flex-1 p-4 sm:p-8 bg-gradient-to-b ${activeTheme.bg}`}
+            className="flex-1 p-4 sm:p-8"
           >
             <Outlet />
           </motion.main>
