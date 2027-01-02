@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import CustomerDashboard from '../components/CustomerDashboard';
 import { useToast } from '../context/ToastContext';
+import { supabase } from '../lib/supabase';
 
 const CUSTOMER_SESSION_KEY = 'dawran_customer_user';
 const REGISTERED_USERS_KEY = 'dawran_registered_customers';
@@ -118,8 +119,12 @@ export default function Account({ initialMode = 'login' }) {
     }
 
     setLoading(true);
-    setTimeout(() => {
+    setTimeout(async () => {
       try {
+        await supabase.auth.signInWithPassword({
+          email: emailTrim,
+          password: loginPassword,
+        });
         const users = JSON.parse(localStorage.getItem(REGISTERED_USERS_KEY) || '[]');
         const found = users.find((u) => u.email.toLowerCase() === emailTrim);
         if (found && found.password !== loginPassword) {
@@ -189,8 +194,12 @@ export default function Account({ initialMode = 'login' }) {
     }
 
     setLoading(true);
-    setTimeout(() => {
+    setTimeout(async () => {
       try {
+        await supabase.auth.signInWithPassword({
+          email: emailTrim,
+          password: loginPassword,
+        });
         const users = JSON.parse(localStorage.getItem(REGISTERED_USERS_KEY) || '[]');
         if (users.some((u) => u.email.toLowerCase() === emailTrim)) {
           setErrorMsg('An account with this email already exists. Please sign in.');

@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
 import OrderDeliveryAnimation from '../components/OrderDeliveryAnimation';
+import { supabase } from '../lib/supabase';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import { formatPKR } from '../utils/format';
@@ -83,11 +84,39 @@ export default function Checkout() {
       return;
     }
     const orderNumber = `DWR-${Math.floor(100000 + Math.random() * 900000)}`;
+    const paymentLabel =
+      form.payment === 'online'
+        ? 'Online Payment (Screenshot Verified)'
+        : 'Cash on Delivery';
+
+    // Save order to Supabase (non-blocking if schema not yet applied)
+    supabase
+      .from('orders')
+      .insert([
+        {
+          id: orderNumber,
+          customer_name: form.fullName,
+          customer_email: form.email,
+          phone: form.phone,
+          address: form.address,
+          city: form.city,
+          items,
+          total,
+          payment_method: form.payment === 'online' ? 'Online Payment' : 'COD',
+          payment_status: form.payment === 'online' ? 'Paid' : 'Pending',
+          payment_screenshot: paymentScreenshot || null,
+          status: 'Pending',
+          order_date: new Date().toISOString().slice(0, 10),
+        },
+      ])
+      .then(() => {})
+      .catch(() => {});
+
     setOrderPlaced({
       orderNumber,
       total,
       name: form.fullName,
-      payment: form.payment === 'online' ? 'Online Payment (Screenshot Verified)' : 'Cash on Delivery',
+      payment: paymentLabel,
     });
     clearCart();
     addToast('Order placed successfully!');
