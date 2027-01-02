@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import PendulumCheckmark from './PendulumCheckmark';
 
 const T_LOWER_END = 2.4;
 const T_RETRACT_END = 3.4;
@@ -102,7 +103,8 @@ export default function OrderDeliveryAnimation({ name, orderNumber, payment }) {
 
   return (
     <div className="min-h-[82vh] bg-white flex flex-col items-center justify-center overflow-hidden relative px-4 py-8">
-      <div className="w-full max-w-[1500px] flex items-center justify-center overflow-hidden">
+      {!finished ? (
+        <div className="w-full max-w-[1500px] flex items-center justify-center overflow-hidden">
         <svg
           viewBox="0 0 1600 900"
           className="w-full h-auto max-h-[75vh] block select-none"
@@ -512,6 +514,9 @@ export default function OrderDeliveryAnimation({ name, orderNumber, payment }) {
           </g>
         </svg>
       </div>
+      ) : (
+        <PendulumCheckmark />
+      )}
 
       {/* Action Button */}
       <div
