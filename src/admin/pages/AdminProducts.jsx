@@ -52,6 +52,8 @@ export default function AdminProducts() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(emptyProduct);
+  const [colors, setColors] = useState([]);
+  const [newColor, setNewColor] = useState({ name: '', hex: '#103F35', image: '' });
   const [deleteConfirm, setDeleteConfirm] = useState(null);
 
   const filtered = useMemo(() => {
@@ -92,8 +94,11 @@ export default function AdminProducts() {
     setEditingId(null);
     setForm({
       ...emptyProduct,
+      category: 'men',
       sku: `DWR-${Math.floor(1000 + Math.random() * 9000)}`,
     });
+    setColors([]);
+    setNewColor({ name: '', hex: '#103F35', image: '' });
     setModalOpen(true);
   };
 
@@ -102,7 +107,7 @@ export default function AdminProducts() {
     setForm({
       name: p.name || '',
       sku: p.sku || '',
-      category: p.category || 'Watches',
+      category: p.category || 'men',
       brand: p.brand || 'DAWRAN',
       price: p.price ?? '',
       salePrice: p.salePrice ?? '',
@@ -112,23 +117,65 @@ export default function AdminProducts() {
       status: p.status || 'Published',
       shortDescription: p.shortDescription || '',
       description: p.description || '',
-      image: p.image || '',
+      image: p.image || p.images?.[0] || '',
       featured: !!p.featured,
       newArrival: !!p.newArrival,
       bestSeller: !!p.bestSeller,
     });
+    setColors(p.colors || []);
+    setNewColor({ name: '', hex: '#103F35', image: '' });
     setModalOpen(true);
+  };
+
+  const handleImageUpload = (e, onDone) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => onDone(reader.result);
+    reader.readAsDataURL(file);
+  };
+
+  const addColorOption = () => {
+    if (!newColor.name.trim()) return;
+    setColors((prev) => [
+      ...prev,
+      {
+        name: newColor.name.trim(),
+        hex: newColor.hex,
+        dialHex: newColor.hex,
+        image: newColor.image || form.image || '/assets/logo.png',
+      },
+    ]);
+    setNewColor({ name: '', hex: '#103F35', image: '' });
   };
 
   const handleSave = (e) => {
     e.preventDefault();
+    const mainImg = form.image || colors[0]?.image || '/assets/logo.png';
+    const allImages = [mainImg, ...colors.map((c) => c.image).filter(Boolean)].filter(
+      (v, i, a) => a.indexOf(v) === i
+    );
     const payload = {
       ...form,
+      slug:
+        form.name
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)/g, '') +
+        '-' +
+        Date.now().toString().slice(-4),
       price: Number(form.price) || 0,
       salePrice: form.salePrice ? Number(form.salePrice) : null,
+      originalPrice: form.salePrice ? Number(form.price) || 0 : Number(form.price) || 0,
       costPrice: form.costPrice ? Number(form.costPrice) : null,
       stock: Number(form.stock) || 0,
+      inStock: (Number(form.stock) || 0) > 0,
       lowStockThreshold: Number(form.lowStockThreshold) || 5,
+      image: mainImg,
+      images: allImages,
+      colors,
+      rating: 5.0,
+      reviewCount: 1,
     };
     if (editingId) {
       updateProduct(editingId, payload);
@@ -522,14 +569,90 @@ export default function AdminProducts() {
 
               <div>
                 <label className="block text-xs font-semibold text-[#172522] mb-1">
-                  Image URL
+                  Main Product Image (URL or Upload)
                 </label>
-                <input
-                  value={form.image}
-                  onChange={(e) => setForm({ ...form, image: e.target.value })}
-                  placeholder="/assets/..."
-                  className="w-full px-3.5 py-2 rounded-xl border border-[#E8EEEA] text-sm focus:outline-none focus:border-[#103F35]"
-                />
+                <div className="flex gap-2">
+                  <input
+                    value={form.image}
+                    onChange={(e) => setForm({ ...form, image: e.target.value })}
+                    placeholder="/images/watches/... or upload"
+                    className="flex-1 px-3.5 py-2 rounded-xl border border-[#E8EEEA] text-sm focus:outline-none focus:border-[#103F35]"
+                  />
+                  <label className="px-3.5 py-2 rounded-xl bg-[#F4F7F5] border border-[#E8EEEA] text-xs font-semibold text-[#103F35] cursor-pointer hover:bg-[#E8EEEA]">
+                    Upload
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => handleImageUpload(e, (url) => setForm({ ...form, image: url }))}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+              </div>
+
+              {/* Color Options Builder */}
+              <div className="bg-[#F4F7F5] rounded-xl p-4 space-y-3">
+                <label className="block text-xs font-bold text-[#172522]">
+                  Color Options &amp; Variant Images
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 items-center">
+                  <input
+                    value={newColor.name}
+                    onChange={(e) => setNewColor({ ...newColor, name: e.target.value })}
+                    placeholder="Color name (e.g. Emerald)"
+                    className="sm:col-span-2 px-3 py-1.5 rounded-lg border border-[#E8EEEA] bg-white text-xs"
+                  />
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="color"
+                      value={newColor.hex}
+                      onChange={(e) => setNewColor({ ...newColor, hex: e.target.value })}
+                      className="w-8 h-8 rounded cursor-pointer border-0"
+                    />
+                    <label className="flex-1 text-center px-2 py-1.5 rounded-lg bg-white border border-[#E8EEEA] text-[11px] font-semibold cursor-pointer">
+                      {newColor.image ? 'Img ✓' : 'Img'}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) =>
+                          handleImageUpload(e, (url) => setNewColor({ ...newColor, image: url }))
+                        }
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={addColorOption}
+                    className="px-3 py-1.5 rounded-lg bg-[#103F35] text-white text-xs font-semibold"
+                  >
+                    + Add Color
+                  </button>
+                </div>
+
+                {colors.length > 0 && (
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {colors.map((c, idx) => (
+                      <span
+                        key={idx}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-[#E8EEEA] text-xs"
+                      >
+                        <span
+                          className="w-3 h-3 rounded-full border border-black/10"
+                          style={{ backgroundColor: c.hex }}
+                        />
+                        {c.name}
+                        <button
+                          type="button"
+                          onClick={() => setColors((prev) => prev.filter((_, i) => i !== idx))}
+                          className="text-red-500 ml-1 font-bold"
+                        >
+                          ×
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div>

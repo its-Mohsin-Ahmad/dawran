@@ -13,7 +13,7 @@ import {
 import WatchesHeroSlider from '../components/WatchesHeroSlider';
 import ProductCard from '../components/ProductCard';
 import QuickViewModal from '../components/QuickViewModal';
-import { PRODUCTS } from '../data/products';
+import { useAdmin } from '../admin/context/AdminContext';
 import { COLLECTIONS } from '../data/collections';
 
 const CATEGORY_CIRCLES = [
@@ -50,6 +50,8 @@ const SAMPLE_REVIEWS = [
 ];
 
 export default function Shop() {
+  const { products: adminProducts } = useAdmin();
+  const PRODUCTS = adminProducts.filter((p) => p.status !== 'Draft');
   const [quickView, setQuickView] = useState(null);
   const [reviewIdx, setReviewIdx] = useState(0);
   const [activePromise, setActivePromise] = useState(0);
