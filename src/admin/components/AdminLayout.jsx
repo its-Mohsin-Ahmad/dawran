@@ -118,10 +118,10 @@ export default function AdminLayout() {
               onClick={() => setMobileOpen(false)}
               title={collapsed ? item.label : undefined}
               className={({ isActive }) =>
-                `flex items-center justify-between pl-4 pr-3 py-2.5 rounded-l-full text-xs font-semibold transition-all duration-200 ${
+                `flex items-center justify-between pl-4 pr-3 py-2.5 text-xs font-semibold transition-all duration-200 outline-none focus:outline-none ${
                   isActive
-                    ? 'bg-[#F4F7F5] text-[#172522] shadow-sm'
-                    : 'text-white/80 hover:bg-white/10 hover:text-white'
+                    ? 'sidebar-active-pill'
+                    : 'text-white/80 hover:bg-white/10 hover:text-white rounded-l-full'
                 }`
               }
             >
