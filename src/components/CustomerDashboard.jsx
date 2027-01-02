@@ -330,7 +330,12 @@ export default function CustomerDashboard({ user, onUpdateUser, onLogout }) {
       </aside>
 
       {/* Main Content */}
-      <div className={`flex-1 min-w-0 h-screen overflow-y-auto flex flex-col relative bg-gradient-to-b ${activeTheme.bg}`}>
+      <div
+        style={{
+          background: `linear-gradient(to bottom, ${activeTheme.pill} 0%, ${activeTheme.pill} 42%, #FAFCFB 100%)`,
+        }}
+        className="flex-1 min-w-0 h-screen overflow-y-auto flex flex-col relative"
+      >
         {/* Topbar */}
         <header className="h-16 bg-transparent border-b border-black/5 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30 backdrop-blur-sm">
           <div className="flex items-center gap-3">
